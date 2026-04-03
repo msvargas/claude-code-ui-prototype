@@ -10,6 +10,22 @@ npm run dev    # Dev server at http://localhost:5173
 npm run build  # Production build
 ```
 
+## Required Plugins
+
+Plugins can't be auto-installed — each team member must run these once:
+
+```bash
+# Core (required)
+/install figma@claude-plugins-official
+/install playwright@claude-plugins-official
+/install context7@claude-plugins-official
+
+# Recommended
+/install superpowers@claude-plugins-official
+/install code-review@claude-plugins-official
+/install everything-claude-code@everything-claude-code
+```
+
 ## Stack
 
 - React Router 7.14 (framework mode, file-based routing via `@react-router/fs-routes`)
@@ -94,70 +110,164 @@ Key tokens: `--menubar-height`, `--sidebar-width`, `--sidebar-icon-size`, `--col
 - Respect `prefers-reduced-motion`
 - File routes use folder organization for complex routes, flat files for simple leaf routes
 
-## Design Skills (Local)
+---
 
-Three design skills are installed at `.claude/skills/`:
+## Development Workflow: Plan → TDD → Execute
 
-### Impeccable (`.claude/skills/` → symlinked from `.agents/skills/`)
+Follow this workflow for every new feature or component:
 
-20 steering commands for design quality. Key commands:
+### 1. Optimize the Prompt
+
+Before starting, use `/prompt-optimizer` to refine your request. It maps intent to the right skills, commands, and workflow stages.
+
+### 2. Plan First
+
+For any non-trivial feature:
+
+```
+/plan <feature description>
+```
+
+This creates a structured implementation plan with phases, risks, and dependencies. Review and approve before coding.
+
+### 3. TDD: Test-Driven Development
+
+**Mandatory for all new components and features.** Use `/tdd` to enforce the workflow:
+
+```
+RED   → Write a failing test first
+GREEN → Write minimal code to pass the test
+IMPROVE → Refactor while tests stay green
+```
+
+The `/tdd` skill enforces:
+- Tests before implementation
+- 80%+ coverage target
+- Incremental red-green-refactor cycles
+
+### 4. Build with Design Skills
+
+While implementing, use the design skills:
+
+```
+1. /design-heuristics   → Scan heuristics for the component type
+2. ui-ux-pro-max        → Generate design system if needed
+3. Build component       → SCSS Modules + tokens + semantic HTML
+4. /audit or /critique  → Evaluate quality
+5. /ui-ux-reviewer      → Score against Nielsen + Laws of UX + WCAG
+6. /polish              → Final refinements
+```
+
+### 5. Verify
+
+After implementation:
+- `npm run build` — must pass
+- `npm run typecheck` — must pass
+- Visual check via Playwright screenshot
+- Run `/audit` for design quality
+- Run `/harden` for accessibility
+
+### Full Flow Diagram
+
+```
+User Request
+  │
+  ├─ /prompt-optimizer → Refine request, map to skills
+  ├─ /plan → Architecture + phases (if non-trivial)
+  │
+  ├─ For each phase:
+  │   ├─ /tdd → Write failing test (RED)
+  │   ├─ Implement minimal code (GREEN)
+  │   ├─ Refactor (IMPROVE)
+  │   ├─ /audit → Design quality check
+  │   └─ /verify → Build + typecheck + visual
+  │
+  └─ Done → commit
+```
+
+---
+
+## Skills Reference (Local — `.agents/skills/`)
+
+All skills are installed at `.agents/skills/` with symlinks in `.claude/skills/`.
+
+> **Full docs:** `docs/skills/README.md`
+
+### Symlink Convention (IMPORTANT)
+
+**Never create skill directories directly in `.claude/skills/`.** Always:
+
+```bash
+# 1. Install content to .agents/skills/
+cp -r /path/to/skill .agents/skills/<skill-name>
+
+# 2. Create symlink in .claude/skills/
+cd .claude/skills
+ln -s ../../.agents/skills/<skill-name> <skill-name>
+```
+
+The `.claude/skills/` directory must contain **only symlinks**. Real content lives in `.agents/skills/`.
+
+### Design Skills
+
+#### Impeccable (21 commands)
 
 | Command | Purpose |
 |---------|---------|
-| `/audit` | Full design audit against quality standards |
+| `/audit` | Full design audit |
 | `/critique` | Detailed design critique with fixes |
-| `/polish` | Refine visual details and interactions |
-| `/normalize` | Enforce consistency across components |
-| `/colorize` | Color palette analysis and recommendations |
-| `/typeset` | Typography review and improvements |
+| `/polish` | Refine visual details |
+| `/normalize` | Enforce consistency |
+| `/colorize` | Color palette analysis |
+| `/typeset` | Typography review |
 | `/animate` | Motion design review |
 | `/adapt` | Responsive design check |
 | `/harden` | Accessibility hardening |
-| `/frontend-design` | Full frontend design skill (extended by Impeccable) |
+| `/frontend-design` | Full frontend design (extended by Impeccable) |
+| `/bolder` | Make design more distinctive |
+| `/quieter` | Reduce visual noise |
+| `/delight` | Add micro-interactions |
+| `/distill` | Simplify and clarify |
+| `/clarify` | Improve information architecture |
+| `/optimize` | Performance optimization |
+| `/onboard` | Onboarding flow design |
+| `/overdrive` | Maximum design intensity |
+| `/extract` | Extract design tokens/patterns |
+| `/teach-impeccable` | Learn Impeccable conventions |
 
 7 reference files: typography, color-and-contrast, spatial-design, motion-design, interaction-design, responsive-design, ux-writing.
 
-### ui-ux-pro-max (`.claude/skills/ui-ux-pro-max/`)
-
-Generate a design system before prototyping:
+#### ui-ux-pro-max
 
 ```bash
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<keywords>" --design-system -p "Project Name"
-```
-
-Search specific domains (style, color, typography, ux, chart, landing):
-
-```bash
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<keywords>" --domain <domain>
 ```
 
-67 styles, 96 color palettes, 57 font pairings, 99 UX guidelines.
+67 styles, 96 palettes, 57 font pairings, 99 UX guidelines.
 
-### design-heuristics (`.claude/skills/design-heuristics/`)
+#### design-heuristics
 
-Quick-reference for design decision-making. Contains:
+Nielsen's 10 (with severity scoring) + Laws of UX (15) + Cognitive Biases (8) + Decision Heuristics (10) + AI-Era Principles + Quick Diagnostic (10-point) + Krug's Trunk Test.
 
-- **Nielsen's 10 Usability Heuristics** with severity scoring (0-4)
-- **Laws of UX** — top 15 cognitive/behavioral principles
-- **Cognitive Biases in UI** — 8 biases to leverage ethically
-- **Decision Heuristics** — 10 rules for when you're stuck (Jakob's Law, MAYA, Occam's Razor, etc.)
-- **AI-Era Principles** — Microsoft HAX + UX of AI guidelines
-- **Quick Diagnostic** — 10-point audit checklist for any component
-- **Krug's Trunk Test** — 6-question navigation clarity check
+#### ui-ux-reviewer
 
-### Workflow: When to Use Each Skill
+Scores UI against 4 standards: NNg 10 Heuristics, Laws of UX, Apple HIG (adapted for web), WCAG 2.2. Severity levels: 🔴 Critical, 🟡 Warning, 🟢 Suggestion. References: `references/nngroup.md`, `references/laws-of-ux.md`, `references/apple-hig.md`, `references/wcag.md`.
+
+### Workflow Skills
+
+#### prompt-optimizer
+
+Analyze and optimize prompts before execution. Maps intent to ECC components (commands, skills, agents). Detects missing context and recommends workflow stages.
 
 ```
-New component request
-  │
-  ├─ 1. /design-heuristics → Scan relevant heuristics for the component type
-  ├─ 2. ui-ux-pro-max --design-system → Generate palette, typography, style direction
-  ├─ 3. Build the component (SCSS Modules + tokens)
-  ├─ 4. /audit or /critique → Evaluate against quality standards
-  ├─ 5. /design-heuristics Quick Diagnostic → 10-point checklist before done
-  └─ 6. /polish → Final visual refinements
+/prompt-optimizer <your request>
 ```
 
-## Also Consider
+#### tdd-workflow
 
-- **[galaxy4276/ui-ux-reviewer](https://github.com/galaxy4276/ui-ux-reviewer)** — Claude Code plugin that scores UI against Nielsen's 10 + Laws of UX + Apple HIG + WCAG with severity-ranked issues. Install via `/plugin marketplace add galaxy4276/ui-ux-reviewer` if you want automated evaluation.
+Enforces test-driven development: RED → GREEN → IMPROVE cycle. Targets 80%+ coverage. Guides test structure and incremental implementation.
+
+```
+/tdd <feature to implement>
+```

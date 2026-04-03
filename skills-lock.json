@@ -21,6 +21,11 @@
       "sourceType": "github",
       "computedHash": "eb9109e542194f8711cffce23095ef5da2deb4ed0b23f59c07e912e3931f1e17"
     },
+    "baseline-ui": {
+      "source": "ibelick/ui-skills",
+      "sourceType": "github",
+      "computedHash": "49817c981208de2f412719f7814d31eba2b2096462edc048a279d93f522cab0f"
+    },
     "bolder": {
       "source": "pbakaus/impeccable",
       "sourceType": "github",
@@ -51,10 +56,30 @@
       "sourceType": "github",
       "computedHash": "ce6fbd844488a326208c1302c73b2865fa4fb20e447b6a06c038315444d6e0c5"
     },
+    "emil-design-eng": {
+      "source": "emilkowalski/skill",
+      "sourceType": "github",
+      "computedHash": "8bdf9e4e6de7a4969147bf4828a4ad2c5aacd9fba4b690b250a85e0467ca387d"
+    },
     "extract": {
       "source": "pbakaus/impeccable",
       "sourceType": "github",
       "computedHash": "1bbe30b5be73a86971f6bccb37daae84aaafceaa6d23429d6a3a0442378ac4ec"
+    },
+    "fixing-accessibility": {
+      "source": "ibelick/ui-skills",
+      "sourceType": "github",
+      "computedHash": "4fa8f5a772b4eef3d28a54c136b507d070e54e2c326578f65eaf5e5a0118b38a"
+    },
+    "fixing-metadata": {
+      "source": "ibelick/ui-skills",
+      "sourceType": "github",
+      "computedHash": "699e13890fb50acffa02dfd2d5b0e719bd916a9e2b7e6035bdc4513fc73d9174"
+    },
+    "fixing-motion-performance": {
+      "source": "ibelick/ui-skills",
+      "sourceType": "github",
+      "computedHash": "426dcf33f23419643f2aab71e2253e1a5b5684a808fabb8a4ad135e489ed7a0f"
     },
     "frontend-design": {
       "source": "pbakaus/impeccable",
@@ -105,6 +130,42 @@
       "source": "pbakaus/impeccable",
       "sourceType": "github",
       "computedHash": "0259de15644a89550cfd6a936a8e1866dcb35d20ccc96197614459233a9bcdb3"
+    },
+    "interaction-design": {
+      "source": "ibelick/ui-skills",
+      "sourceType": "github"
+    },
+    "interface-design": {
+      "source": "ibelick/ui-skills",
+      "sourceType": "github"
+    },
+    "wcag-audit-patterns": {
+      "source": "ibelick/ui-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "source": "vercel-labs/web-interface-guidelines",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "source": "nextlevelbuilder/ui-ux-pro-max",
+      "sourceType": "github"
+    },
+    "ui-ux-reviewer": {
+      "source": "galaxy4276/ui-ux-reviewer",
+      "sourceType": "github"
+    },
+    "design-heuristics": {
+      "source": "local",
+      "sourceType": "local"
+    },
+    "prompt-optimizer": {
+      "source": "superpowers",
+      "sourceType": "plugin"
+    },
+    "tdd-workflow": {
+      "source": "everything-claude-code",
+      "sourceType": "plugin"
     }
   }
 }

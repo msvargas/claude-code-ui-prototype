@@ -133,6 +133,22 @@ layout("layouts/mac-desktop/MacDesktopLayout.tsx", [
 
 3. The dynamic route (`/:category/:name`) handles it automatically with a placeholder. Replace the placeholder in `component-view.tsx` or create a dedicated route for custom rendering.
 
+## Design Skills
+
+**Full reference:** [docs/skills/README.md](./docs/skills/README.md)
+
+Skills are installed at `.agents/skills/` and symlinked from `.claude/skills/`. All skill content lives in `.agents/skills/` — `.claude/skills/` contains only symlinks.
+
+| Collection | Commands | Docs |
+|-----------|---------|------|
+| **Impeccable** ([impeccable.style](https://impeccable.style/)) | `/audit` `/critique` `/polish` `/harden` `/colorize` `/typeset` `/animate` + 14 more | [impeccable.md](./docs/skills/impeccable.md) |
+| **UI/UX Pro Max** ([nextlevelbuilder.io](https://ui-ux-pro-max-skill.nextlevelbuilder.io/)) | Design system generation scripts | [ui-ux-pro-max.md](./docs/skills/ui-ux-pro-max.md) |
+| **ui-skills** ([ui-skills.com](https://www.ui-skills.com/)) | `/baseline-ui` `/fixing-accessibility` `/fixing-motion-performance` `/fixing-metadata` `/interaction-design` `/interface-design` `/wcag-audit-patterns` `/web-design-guidelines` | [ui-skills.md](./docs/skills/ui-skills.md) |
+| **Emil Design Eng** ([emilkowal.ski/skill](https://emilkowal.ski/skill)) | `/emil-design-eng` | [emil-design-eng.md](./docs/skills/emil-design-eng.md) |
+| **Design Heuristics** (local) | `/design-heuristics` | [design-heuristics.md](./docs/skills/design-heuristics.md) |
+| **UI/UX Reviewer** | `/ui-ux-reviewer` | [ui-ux-reviewer.md](./docs/skills/ui-ux-reviewer.md) |
+| **Workflow** | `/prompt-optimizer` `/tdd` | [workflow-skills.md](./docs/skills/workflow-skills.md) |
+
 ## Scripts
 
 | Script | Description |
