@@ -37,7 +37,7 @@ export function MacMenuBar({ appName = "Prototype" }: MacMenuBarProps) {
   return (
     <nav className={styles.menuBar} aria-label="macOS menu bar">
       <div className={styles.left}>
-        <Link to="/control-panel" className={styles.appleIcon} aria-label="Open control panel">
+        <Link to="/ui-ux" className={styles.appleIcon} aria-label="Open control panel">
           <FaApple />
         </Link>
         <span className={`${styles.menuItem} ${styles.appName}`}>{appName}</span>

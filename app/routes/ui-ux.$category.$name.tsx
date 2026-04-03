@@ -1,5 +1,5 @@
 import { useParams } from "react-router";
-import styles from "./control-panel.$category.$name.module.scss";
+import styles from "./ui-ux.$category.$name.module.scss";
 
 export default function ComponentView() {
   const { category, name } = useParams();

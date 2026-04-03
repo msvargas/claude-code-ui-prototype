@@ -44,9 +44,6 @@ app/
 │   ├── swatch-bar/                   # Color palette swatches (theme switching)
 │   │   ├── SwatchBar.tsx
 │   │   └── swatch-bar.module.css
-│   ├── desktop-background/           # Gradient desktop wallpaper
-│   │   ├── DesktopBackground.tsx
-│   │   └── desktop-background.module.css
 │   └── sidebar/                      # Control panel sidebar navigation
 │       ├── Sidebar.tsx
 │       └── sidebar.module.css
@@ -55,16 +52,16 @@ app/
 │   ├── mac-desktop/                  # Layout A: macOS desktop (menu bar + window + swatches)
 │   │   ├── MacDesktopLayout.tsx
 │   │   └── mac-desktop.module.css
-│   └── control-panel/               # Layout B: fullscreen control panel (sidebar + content)
+│   └── ui-ux/               # Layout B: fullscreen control panel (sidebar + content)
 │       ├── ControlPanelLayout.tsx
-│       └── control-panel.module.css
+│       └── ui-ux.module.css
 │
 └── routes/
     ├── home.tsx                      # Default prototype (renders inside MacWindow)
     ├── home.module.css
-    └── control-panel/
+    └── ui-ux/
         ├── index.tsx                 # Control panel welcome screen
-        ├── control-panel-index.module.css
+        ├── ui-ux-index.module.css
         ├── component-view.tsx        # Dynamic component preview (/:category/:name)
         └── component-view.module.css
 ```
@@ -79,7 +76,7 @@ Simulated macOS desktop with:
 - **Prototype Area** inside the window (renders the route's `<Outlet/>`)
 - **Swatch Bar** at the bottom for theme switching
 
-### Layout B — Control Panel (`/control-panel`)
+### Layout B — Control Panel (`/ui-ux`)
 
 Fullscreen view (no menu bar) with:
 - **Sidebar** with categorized navigation (Prototypes, Components, Design System)
@@ -91,7 +88,7 @@ Fullscreen view (no menu bar) with:
 ```
 ┌─────────────────────┐         ┌──────────────────────┐
 │   macOS Desktop (/)  │  Apple  │  Control Panel        │
-│                      │  icon   │  (/control-panel)     │
+│                      │  icon   │  (/ui-ux)     │
 │  ┌────────────────┐  │ ──────► │  ┌────────┬────────┐  │
 │  │  Menu Bar      │  │         │  │Sidebar │Content │  │
 │  ├────────────────┤  │ ◄────── │  │        │  Area  │  │
@@ -131,7 +128,7 @@ layout("layouts/mac-desktop/MacDesktopLayout.tsx", [
 2. Add a new entry to the appropriate section in the `sections` array:
 
 ```ts
-{ name: "My Component", icon: "🔧", path: "/control-panel/components/my-component" },
+{ name: "My Component", icon: "🔧", path: "/ui-ux/components/my-component" },
 ```
 
 3. The dynamic route (`/:category/:name`) handles it automatically with a placeholder. Replace the placeholder in `component-view.tsx` or create a dedicated route for custom rendering.

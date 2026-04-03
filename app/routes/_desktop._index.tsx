@@ -2,7 +2,7 @@ import styles from "./_desktop._index.module.scss";
 
 export function meta() {
   return [
-    { title: "UI Prototypeit — Prototype" },
+    { title: "UI Prototype — Interactive" },
     { name: "description", content: "Interactive UI Prototype Layout" },
   ];
 }
