@@ -1,0 +1,7 @@
+{
+  "dev_server": {
+    "command": "npm run dev",
+    "port": 5173,
+    "ready_message": "Local:"
+  }
+}

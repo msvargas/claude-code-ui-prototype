@@ -1,7 +1,7 @@
 .windowContainer {
   position: relative;
-  width: clamp(400px, 80vw, 1100px);
-  height: clamp(400px, 70vh, 750px);
+  width: clamp(400px, 90vw, 1600px);
+  height: clamp(300px, 82vh, 1000px);
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-window);
@@ -10,21 +10,14 @@
   background: var(--color-window-chrome);
 }
 
+/* Horizontal resize handles */
 .resizeHandle {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 6px;
   z-index: 10;
-  cursor: ew-resize;
 
   &::after {
     content: "";
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 2px;
-    height: 40px;
     border-radius: 1px;
     background: rgba(255, 255, 255, 0);
     transition: background var(--duration-fast) var(--ease-out-expo);
@@ -32,6 +25,21 @@
 
   &:hover::after {
     background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.resizeLeft,
+.resizeRight {
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: ew-resize;
+
+  &::after {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 40px;
   }
 }
 
@@ -48,6 +56,38 @@
 
   &::after {
     right: 1px;
+  }
+}
+
+/* Vertical resize handles */
+.resizeTop,
+.resizeBottom {
+  left: 0;
+  right: 0;
+  height: 6px;
+  cursor: ns-resize;
+
+  &::after {
+    left: 50%;
+    transform: translateX(-50%);
+    height: 2px;
+    width: 40px;
+  }
+}
+
+.resizeTop {
+  top: 0;
+
+  &::after {
+    top: 1px;
+  }
+}
+
+.resizeBottom {
+  bottom: 0;
+
+  &::after {
+    bottom: 1px;
   }
 }
 
