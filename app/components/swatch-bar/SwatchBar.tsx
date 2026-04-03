@@ -1,5 +1,5 @@
 import { useTheme } from "~/context/theme-context";
-import styles from "./swatch-bar.module.css";
+import styles from "./swatch-bar.module.scss";
 
 export function SwatchBar() {
   const { palettes, activePalette, setActivePalette } = useTheme();

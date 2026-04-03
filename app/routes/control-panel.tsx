@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
 import { Sidebar } from "~/components/sidebar/Sidebar";
-import styles from "./control-panel.module.css";
+import styles from "./control-panel.module.scss";
 
 export default function ControlPanelLayout() {
   return (

@@ -1,7 +1,6 @@
-import type { Route } from "./+types/home";
-import styles from "./home.module.css";
+import styles from "./_desktop._index.module.scss";
 
-export function meta({}: Route.MetaArgs) {
+export function meta() {
   return [
     { title: "Blitzit — Prototype" },
     { name: "description", content: "Interactive UI Prototype Layout" },

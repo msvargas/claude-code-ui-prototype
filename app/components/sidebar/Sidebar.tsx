@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import styles from "./sidebar.module.css";
+import styles from "./sidebar.module.scss";
 
 interface NavItem {
   name: string;

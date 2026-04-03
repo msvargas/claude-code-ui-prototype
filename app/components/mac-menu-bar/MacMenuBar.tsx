@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
-import styles from "./mac-menu-bar.module.css";
+import { FaApple } from "react-icons/fa";
+import styles from "./mac-menu-bar.module.scss";
 
 const MENU_ITEMS = ["File", "Edit", "View", "Window", "Help"];
 
@@ -37,7 +38,7 @@ export function MacMenuBar({ appName = "Prototype" }: MacMenuBarProps) {
     <nav className={styles.menuBar} aria-label="macOS menu bar">
       <div className={styles.left}>
         <Link to="/control-panel" className={styles.appleIcon} aria-label="Open control panel">
-
+          <FaApple />
         </Link>
         <span className={`${styles.menuItem} ${styles.appName}`}>{appName}</span>
         {MENU_ITEMS.map((item) => (

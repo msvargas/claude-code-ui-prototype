@@ -41,11 +41,11 @@
 .mockHint {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
-}
 
-.mockHint code {
-  font-family: var(--font-mono);
-  background: oklch(100% 0 0 / 0.06);
-  padding: 2px 6px;
-  border-radius: 4px;
+  code {
+    font-family: var(--font-mono);
+    background: oklch(100% 0 0 / 0.06);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
 }

@@ -1,4 +1,4 @@
-import styles from "./control-panel-index.module.css";
+import styles from "./control-panel._index.module.scss";
 
 export default function ControlPanelIndex() {
   return (

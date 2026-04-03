@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import styles from "./mac-window.module.css";
+import styles from "./mac-window.module.scss";
 
 interface MacWindowProps {
   title?: string;
