@@ -2,7 +2,7 @@ import styles from "./_desktop._index.module.scss";
 
 export function meta() {
   return [
-    { title: "Blitzit — Prototype" },
+    { title: "UI Prototypeit — Prototype" },
     { name: "description", content: "Interactive UI Prototype Layout" },
   ];
 }

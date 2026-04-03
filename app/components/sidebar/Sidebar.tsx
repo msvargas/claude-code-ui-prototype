@@ -25,7 +25,7 @@ const sections: Section[] = [
       { name: "Dashboard", icon: "📊", path: "/control-panel/components/dashboard" },
       { name: "Task Card", icon: "📋", path: "/control-panel/components/task-card" },
       { name: "Main Menu", icon: "☰", path: "/control-panel/components/main-menu" },
-      { name: "Blitz Panel", icon: "⚡", path: "/control-panel/components/blitz-panel" },
+      { name: "UI Prototype Panel", icon: "⚡", path: "/control-panel/components/UI Prototype-panel" },
       { name: "Bitzy AI", icon: "🤖", path: "/control-panel/components/bitzy-ai" },
       { name: "Bitzy Chat", icon: "💬", path: "/control-panel/components/bitzy-chat" },
       { name: "Settings", icon: "⚙", path: "/control-panel/components/settings" },
@@ -49,7 +49,7 @@ export function Sidebar() {
     <aside className={styles.sidebar} aria-label="Control panel navigation">
       <div className={styles.header}>
         <div className={styles.logo}>B</div>
-        <span className={styles.appTitle}>Blitzit</span>
+        <span className={styles.appTitle}>UI Prototypeit</span>
         <span className={styles.settingsIcon}>⚙</span>
       </div>
 
