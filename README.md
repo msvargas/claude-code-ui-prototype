@@ -4,11 +4,11 @@ An interactive prototyping environment with macOS-native aesthetics, built for p
 
 ## Tech Stack
 
-- **React Router** 7.14 (framework mode)
+- **React Router** 7.14 (framework mode, file-based routing)
 - **Vite** 8.0 (with Rolldown)
-- **React** 19
-- **TypeScript** (strict)
-- **CSS Modules** + CSS custom properties for theming
+- **React** 19 + **TypeScript** (strict)
+- **SCSS Modules** + CSS custom properties for theming
+- **react-icons** (Lucide + FontAwesome)
 
 ## Getting Started
 
@@ -19,51 +19,93 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173).
 
+### Claude Code Setup
+
+Required plugins (run once per team member):
+
+```bash
+/install figma@claude-plugins-official
+/install playwright@claude-plugins-official
+/install context7@claude-plugins-official
+/install superpowers@claude-plugins-official
+/install everything-claude-code@everything-claude-code
+```
+
 ## Project Structure
 
 ```
 app/
-├── root.tsx                          # Root layout (ThemeProvider, global shell)
-├── routes.ts                         # Route definitions (Layout A + Layout B)
-├── app.css                           # Global reset + token/typography imports
+├── root.tsx                              # Root layout (ThemeProvider, global shell)
+├── routes.ts                             # File-based routing via @react-router/fs-routes
+├── app.css                               # Global reset + token/typography imports
 │
 ├── context/
-│   └── theme-context.tsx             # Theme provider + palette state
+│   └── theme-context.tsx                 # Theme provider + palette state
 │
 ├── styles/
-│   ├── tokens.css                    # CSS custom properties (colors, spacing, etc.)
-│   └── typography.css                # Global typography rules
+│   ├── tokens.css                        # CSS custom properties (all design tokens)
+│   └── typography.css                    # Global typography rules
 │
 ├── components/
-│   ├── mac-menu-bar/                 # macOS-style menu bar (Apple icon → control panel)
+│   ├── mac-menu-bar/                     # macOS menu bar (Apple icon → /ui-ux)
 │   │   ├── MacMenuBar.tsx
-│   │   └── mac-menu-bar.module.css
-│   ├── mac-window/                   # Window chrome with traffic lights
+│   │   └── mac-menu-bar.module.scss
+│   ├── mac-window/                       # Resizable window chrome with traffic lights
 │   │   ├── MacWindow.tsx
-│   │   └── mac-window.module.css
-│   ├── swatch-bar/                   # Color palette swatches (theme switching)
+│   │   └── mac-window.module.scss
+│   ├── swatch-bar/                       # Color palette swatches (theme switching)
 │   │   ├── SwatchBar.tsx
-│   │   └── swatch-bar.module.css
-│   └── sidebar/                      # Control panel sidebar navigation
+│   │   └── swatch-bar.module.scss
+│   ├── desktop-background/               # Gradient desktop wallpaper
+│   │   ├── DesktopBackground.tsx
+│   │   └── desktop-background.module.scss
+│   └── sidebar/                          # Control panel sidebar navigation
 │       ├── Sidebar.tsx
-│       └── sidebar.module.css
+│       └── sidebar.module.scss
 │
-├── layouts/
-│   ├── mac-desktop/                  # Layout A: macOS desktop (menu bar + window + swatches)
-│   │   ├── MacDesktopLayout.tsx
-│   │   └── mac-desktop.module.css
-│   └── ui-ux/               # Layout B: fullscreen control panel (sidebar + content)
-│       ├── ControlPanelLayout.tsx
-│       └── ui-ux.module.css
-│
-└── routes/
-    ├── home.tsx                      # Default prototype (renders inside MacWindow)
-    ├── home.module.css
-    └── ui-ux/
-        ├── index.tsx                 # Control panel welcome screen
-        ├── ui-ux-index.module.css
-        ├── component-view.tsx        # Dynamic component preview (/:category/:name)
-        └── component-view.module.css
+└── routes/                               # File-based routing (folder convention)
+    ├── _desktop/                         # Pathless layout → macOS Desktop (/)
+    │   ├── route.tsx
+    │   └── desktop.module.scss
+    ├── _desktop._index.tsx               # / → home placeholder
+    ├── _desktop._index.module.scss
+    ├── ui-ux/                            # /ui-ux → Control Panel layout
+    │   ├── route.tsx
+    │   └── layout.module.scss
+    ├── ui-ux._index.tsx                  # /ui-ux → panel index page
+    ├── ui-ux._index.module.scss
+    ├── ui-ux.components.task-card/       # /ui-ux/components/task-card (real example)
+    │   ├── route.tsx
+    │   └── task-card.module.scss
+    └── ui-ux.$category.$name/           # /ui-ux/:category/:name → dynamic view
+        ├── route.tsx
+        └── component-view.module.scss
+```
+
+### Configuration
+
+```
+.claude/
+├── launch.json                           # Claude Code Desktop dev server config
+├── settings.json                         # Project settings
+├── rules/                                # Path-scoped design rules (7 files)
+│   ├── typography.md
+│   ├── color.md
+│   ├── spacing.md
+│   ├── interaction-states.md
+│   ├── motion.md
+│   ├── ux-writing.md
+│   └── accessibility.md
+└── skills/ → symlinks to .agents/skills/ # All skills (37 total)
+
+.agents/skills/                           # Skill source files
+├── Impeccable (21 skills)                # Design quality commands
+├── ui-ux-pro-max/                        # Design system generator
+├── design-heuristics/                    # Nielsen + Laws of UX + cognitive biases
+├── ui-ux-reviewer/                       # NNg + HIG + WCAG scoring
+├── prompt-optimizer/                     # Prompt refinement
+├── tdd-workflow/                         # TDD enforcement
+└── (8 more from ui-skills + Emil)        # Accessibility, motion, interaction, etc.
 ```
 
 ## Layouts
@@ -72,7 +114,7 @@ app/
 
 Simulated macOS desktop with:
 - **Menu Bar** at the top (Apple icon links to Control Panel)
-- **Window Chrome** centered with traffic light buttons and title bar
+- **Window Chrome** centered, resizable in all 4 directions (drag edges)
 - **Prototype Area** inside the window (renders the route's `<Outlet/>`)
 - **Swatch Bar** at the bottom for theme switching
 
@@ -86,68 +128,66 @@ Fullscreen view (no menu bar) with:
 ## Navigation Flow
 
 ```
-┌─────────────────────┐         ┌──────────────────────┐
-│   macOS Desktop (/)  │  Apple  │  Control Panel        │
-│                      │  icon   │  (/ui-ux)     │
-│  ┌────────────────┐  │ ──────► │  ┌────────┬────────┐  │
-│  │  Menu Bar      │  │         │  │Sidebar │Content │  │
-│  ├────────────────┤  │ ◄────── │  │        │  Area  │  │
-│  │  MacWindow     │  │ "Windowed│  │        │        │  │
-│  │  ┌──────────┐  │  │  App    │  │        │        │  │
-│  │  │ Outlet   │  │  │  Sim"   │  └────────┴────────┘  │
-│  │  └──────────┘  │  │         └──────────────────────┘
-│  ├────────────────┤  │
-│  │  Swatch Bar    │  │
-│  └────────────────┘  │
-└─────────────────────┘
+┌──────────────────────┐         ┌──────────────────────┐
+│   macOS Desktop (/)   │  Apple  │  Control Panel        │
+│                       │  icon   │  (/ui-ux)             │
+│  ┌─────────────────┐  │ ──────► │  ┌────────┬────────┐  │
+│  │  Menu Bar       │  │         │  │Sidebar │Content │  │
+│  ├─────────────────┤  │ ◄────── │  │        │  Area  │  │
+│  │  MacWindow      │  │ "Window │  │        │        │  │
+│  │  ┌───────────┐  │  │  App    │  │        │        │  │
+│  │  │  Outlet   │  │  │  Sim"   │  └────────┴────────┘  │
+│  │  └───────────┘  │  │         └──────────────────────┘
+│  ├─────────────────┤  │
+│  │  Swatch Bar     │  │
+│  └─────────────────┘  │
+└──────────────────────┘
 ```
-
-## Theming
-
-Swatches in the bottom bar switch the prototype area's background and text colors via CSS custom properties (`--color-prototype-bg`, `--color-prototype-text`). Available palettes: Red, Green, Blue, Cyan, Purple, Dark, Orange, Pink, Violet.
-
-All design tokens live in `app/styles/tokens.css`.
 
 ## Adding a New Prototype
 
-1. Create a new route file in `app/routes/` (e.g., `app/routes/my-prototype.tsx`)
-2. Add the route to `app/routes.ts` inside the mac-desktop layout:
+### Inside the macOS window (Layout A)
 
-```ts
-layout("layouts/mac-desktop/MacDesktopLayout.tsx", [
-  index("routes/home.tsx"),
-  route("my-prototype", "routes/my-prototype.tsx"),
-]),
-```
+1. Create `app/routes/_desktop.my-prototype.tsx`
+2. Export a default component — renders inside the MacWindow
+3. Navigate to `/my-prototype`
 
-3. The prototype renders inside the `MacWindow` component via `<Outlet/>`
+### In the control panel sidebar (Layout B)
 
-## Adding a New Component to the Sidebar
+1. Add entry to `app/components/sidebar/Sidebar.tsx`:
+   ```tsx
+   { name: "My Component", icon: <LuBox />, path: "/ui-ux/components/my-component" }
+   ```
+2. The dynamic route handles it with a placeholder automatically
+3. For a real implementation, create: `app/routes/ui-ux.components.my-component/route.tsx`
+4. See `ui-ux.components.task-card/` for a working example
 
-1. Open `app/components/sidebar/Sidebar.tsx`
-2. Add a new entry to the appropriate section in the `sections` array:
+## File Route Naming
 
-```ts
-{ name: "My Component", icon: "🔧", path: "/ui-ux/components/my-component" },
-```
+| Pattern | Meaning | Example |
+|---------|---------|---------|
+| `_prefix` | Pathless layout (no URL segment) | `_desktop/` → wraps `/` without adding a segment |
+| `name.child` | Nested route | `ui-ux._index` → child of `ui-ux` |
+| `$param` | Dynamic segment | `ui-ux.$category.$name` → `/ui-ux/:category/:name` |
+| `folder/route.tsx` | Folder convention | Co-locate SCSS + helpers alongside route |
 
-3. The dynamic route (`/:category/:name`) handles it automatically with a placeholder. Replace the placeholder in `component-view.tsx` or create a dedicated route for custom rendering.
+## Design Tokens
 
-## Design Skills
+All in `app/styles/tokens.css`. Components reference tokens — **never hardcode values**.
 
-**Full reference:** [docs/skills/README.md](./docs/skills/README.md)
+## Design Rules
 
-Skills are installed at `.agents/skills/` and symlinked from `.claude/skills/`. All skill content lives in `.agents/skills/` — `.claude/skills/` contains only symlinks.
+7 path-scoped rules in `.claude/rules/` auto-load when editing frontend files:
 
-| Collection | Commands | Docs |
-|-----------|---------|------|
-| **Impeccable** ([impeccable.style](https://impeccable.style/)) | `/audit` `/critique` `/polish` `/harden` `/colorize` `/typeset` `/animate` + 14 more | [impeccable.md](./docs/skills/impeccable.md) |
-| **UI/UX Pro Max** ([nextlevelbuilder.io](https://ui-ux-pro-max-skill.nextlevelbuilder.io/)) | Design system generation scripts | [ui-ux-pro-max.md](./docs/skills/ui-ux-pro-max.md) |
-| **ui-skills** ([ui-skills.com](https://www.ui-skills.com/)) | `/baseline-ui` `/fixing-accessibility` `/fixing-motion-performance` `/fixing-metadata` `/interaction-design` `/interface-design` `/wcag-audit-patterns` `/web-design-guidelines` | [ui-skills.md](./docs/skills/ui-skills.md) |
-| **Emil Design Eng** ([emilkowal.ski/skill](https://emilkowal.ski/skill)) | `/emil-design-eng` | [emil-design-eng.md](./docs/skills/emil-design-eng.md) |
-| **Design Heuristics** (local) | `/design-heuristics` | [design-heuristics.md](./docs/skills/design-heuristics.md) |
-| **UI/UX Reviewer** | `/ui-ux-reviewer` | [ui-ux-reviewer.md](./docs/skills/ui-ux-reviewer.md) |
-| **Workflow** | `/prompt-optimizer` `/tdd` | [workflow-skills.md](./docs/skills/workflow-skills.md) |
+| Rule | Covers |
+|------|--------|
+| `typography.md` | Type scale, font pairing, fluid type, line height |
+| `color.md` | OKLCH, palette structure, 60-30-10, dark mode |
+| `spacing.md` | 4pt grid, gap over margins, optical adjustments |
+| `interaction-states.md` | 8 states, focus rings, forms, touch targets |
+| `motion.md` | Duration system, easing tokens, reduced motion |
+| `ux-writing.md` | Button labels, error formula, empty states |
+| `accessibility.md` | WCAG AA, keyboard nav, ARIA, contrast |
 
 ## Scripts
 

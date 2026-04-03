@@ -112,6 +112,24 @@ Key tokens: `--menubar-height`, `--sidebar-width`, `--sidebar-icon-size`, `--col
 
 ---
 
+## Design Rules (`.claude/rules/`)
+
+7 path-scoped rules auto-load when editing frontend files (`app/**/*.{tsx,ts,scss,css}`). They provide always-on design guidance without consuming tokens on non-frontend work.
+
+| Rule | Covers |
+|------|--------|
+| `typography.md` | Type scale, font pairing, fluid type, line height, OpenType |
+| `color.md` | OKLCH, palette structure, 60-30-10, tinted neutrals, dark mode |
+| `spacing.md` | 4pt grid, gap over margins, hierarchy, optical adjustments |
+| `interaction-states.md` | 8 states, focus rings, forms, touch targets, empty states |
+| `motion.md` | Duration system, easing tokens, compositor-only, reduced motion |
+| `ux-writing.md` | Button labels, error formula, empty states, terminology (`.tsx` only) |
+| `accessibility.md` | WCAG AA, keyboard nav, ARIA, color independence, zoom |
+
+Rules tell Claude **how to make it look good**. Skills (`/audit`, `/critique`) tell Claude **how to evaluate** what was built.
+
+---
+
 ## Development Workflow: Plan → TDD → Execute
 
 Follow this workflow for every new feature or component:
@@ -236,6 +254,25 @@ The `.claude/skills/` directory must contain **only symlinks**. Real content liv
 | `/teach-impeccable` | Learn Impeccable conventions |
 
 7 reference files: typography, color-and-contrast, spatial-design, motion-design, interaction-design, responsive-design, ux-writing.
+
+#### ui-skills Collection (8 commands)
+
+| Command | Purpose |
+|---------|---------|
+| `/baseline-ui` | Validate animation durations, enforce design token usage |
+| `/fixing-accessibility` | Audit and fix HTML accessibility issues |
+| `/fixing-metadata` | Audit and fix HTML metadata (title, OG, etc.) |
+| `/fixing-motion-performance` | Audit and fix animation performance issues |
+| `/interaction-design` | Design microinteractions and state transitions |
+| `/interface-design` | Interface design patterns and layout systems |
+| `/wcag-audit-patterns` | WCAG 2.2 accessibility audit with fix patterns |
+| `/web-design-guidelines` | Review UI against web interface best practices |
+
+#### Emil Design Engineering
+
+| Command | Purpose |
+|---------|---------|
+| `/emil-design-eng` | Emil Kowalski's design engineering philosophy — craft-first approach to UI |
 
 #### ui-ux-pro-max
 
