@@ -1,0 +1,38 @@
+.bar {
+  position: fixed;
+  bottom: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: oklch(15% 0.01 270 / 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: var(--radius-lg);
+  border: 1px solid oklch(100% 0 0 / 0.06);
+}
+
+.swatch {
+  width: var(--swatch-size);
+  height: var(--swatch-size);
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+  transition: transform var(--duration-fast) var(--ease-out-expo),
+              border-color var(--duration-fast) var(--ease-out-expo),
+              box-shadow var(--duration-fast) var(--ease-out-expo);
+  cursor: pointer;
+}
+
+.swatch:hover {
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 6px 16px oklch(0% 0 0 / 0.3);
+}
+
+.swatch.active {
+  border-color: oklch(100% 0 0 / 0.6);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 4px 12px oklch(0% 0 0 / 0.25);
+}

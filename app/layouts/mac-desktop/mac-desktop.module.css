@@ -1,0 +1,9 @@
+.layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  padding-top: var(--menubar-height);
+  padding-bottom: calc(var(--swatch-bar-height) + var(--space-md));
+}

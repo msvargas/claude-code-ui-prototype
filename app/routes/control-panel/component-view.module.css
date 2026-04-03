@@ -1,0 +1,51 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: 800px;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+.title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.mockArea {
+  background: oklch(18% 0.02 270);
+  border: 1px dashed oklch(100% 0 0 / 0.1);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 300px;
+}
+
+.mockText {
+  font-size: var(--text-lg);
+  color: var(--color-text-secondary);
+}
+
+.mockHint {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.mockHint code {
+  font-family: var(--font-mono);
+  background: oklch(100% 0 0 / 0.06);
+  padding: 2px 6px;
+  border-radius: 4px;
+}

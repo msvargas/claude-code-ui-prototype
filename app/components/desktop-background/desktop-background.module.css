@@ -1,0 +1,10 @@
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 20%, oklch(35% 0.12 270), transparent 60%),
+    radial-gradient(ellipse 100% 60% at 80% 80%, oklch(30% 0.08 300), transparent 50%),
+    radial-gradient(ellipse 80% 50% at 20% 70%, oklch(28% 0.06 230), transparent 50%),
+    var(--color-desktop-bg);
+}
