@@ -2,9 +2,10 @@ import { Outlet } from "react-router";
 import { MacMenuBar } from "~/components/mac-menu-bar/MacMenuBar";
 import { MacWindow } from "~/components/mac-window/MacWindow";
 import { SwatchBar } from "~/components/swatch-bar/SwatchBar";
-import styles from "./_desktop.module.scss";
+import styles from "./desktop.module.scss";
 
-const APP_NAME = "UI Prototype"; 
+const APP_NAME = "UI Prototype";
+
 export default function MacDesktopLayout() {
   return (
     <>

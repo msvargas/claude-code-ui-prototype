@@ -64,14 +64,35 @@
   --text-hero: clamp(2.5rem, 1rem + 5vw, 5rem);
 
   /* Menubar */
-  --menubar-height: 28px;
+  --menubar-height: 32px;
 
   /* Window chrome */
   --window-titlebar-height: 38px;
 
+  /* Sidebar */
+  --sidebar-width: 240px;
+  --sidebar-icon-size: 18px;
+  --sidebar-item-padding-v: var(--space-sm);
+  --sidebar-item-padding-h: var(--space-md);
+  --sidebar-item-gap: 10px;
+  --sidebar-section-title: 11px;
+
   /* Swatch bar */
   --swatch-size: 40px;
   --swatch-bar-height: 60px;
+
+  /* Icon sizes */
+  --icon-sm: 14px;
+  --icon-md: 17px;
+  --icon-lg: 18px;
+
+  /* Menu bar */
+  --menubar-font-size: var(--text-sm);
+  --menubar-font-weight: 400;
+  --menubar-bg: rgba(0, 0, 0, 0.5);
+  --menubar-text-color: rgba(255, 255, 255, 0.85);
+  --menubar-hover-bg: rgba(255, 255, 255, 0.12);
+  --menubar-border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 @media (prefers-reduced-motion: reduce) {

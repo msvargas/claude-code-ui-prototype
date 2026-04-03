@@ -1,9 +1,26 @@
 import { NavLink } from "react-router";
+import type { ReactNode } from "react";
+import {
+  LuMonitor,
+  LuLayoutDashboard,
+  LuClipboardList,
+  LuMenu,
+  LuZap,
+  LuBot,
+  LuMessageCircle,
+  LuSettings,
+  LuCalendar,
+  LuFocus,
+  LuCamera,
+  LuCalendarDays,
+  LuPalette,
+  LuRuler,
+} from "react-icons/lu";
 import styles from "./sidebar.module.scss";
 
 interface NavItem {
   name: string;
-  icon: string;
+  icon: ReactNode;
   path: string;
 }
 
@@ -16,30 +33,30 @@ const sections: Section[] = [
   {
     title: "Prototypes",
     items: [
-      { name: "Windowed App Simulator", icon: "🖥", path: "/" },
+      { name: "Windowed App Simulator", icon: <LuMonitor />, path: "/" },
     ],
   },
   {
     title: "Components",
     items: [
-      { name: "Dashboard", icon: "📊", path: "/ui-ux/components/dashboard" },
-      { name: "Task Card", icon: "📋", path: "/ui-ux/components/task-card" },
-      { name: "Main Menu", icon: "☰", path: "/ui-ux/components/main-menu" },
-      { name: "UI Prototype Panel", icon: "⚡", path: "/ui-ux/components/UI Prototype-panel" },
-      { name: "Bitzy AI", icon: "🤖", path: "/ui-ux/components/bitzy-ai" },
-      { name: "Bitzy Chat", icon: "💬", path: "/ui-ux/components/bitzy-chat" },
-      { name: "Settings", icon: "⚙", path: "/ui-ux/components/settings" },
-      { name: "Calendar", icon: "📅", path: "/ui-ux/components/calendar" },
-      { name: "Focus View", icon: "🎯", path: "/ui-ux/components/focus-view" },
-      { name: "Capture", icon: "📸", path: "/ui-ux/components/capture" },
-      { name: "Date Picker", icon: "📆", path: "/ui-ux/components/date-picker" },
+      { name: "Dashboard", icon: <LuLayoutDashboard />, path: "/ui-ux/components/dashboard" },
+      { name: "Task Card", icon: <LuClipboardList />, path: "/ui-ux/components/task-card" },
+      { name: "Main Menu", icon: <LuMenu />, path: "/ui-ux/components/main-menu" },
+      { name: "UI Prototype Panel", icon: <LuZap />, path: "/ui-ux/components/ui-prototype-panel" },
+      { name: "AI", icon: <LuBot />, path: "/ui-ux/components/ai" },
+      { name: "Chat", icon: <LuMessageCircle />, path: "/ui-ux/components/chat" },
+      { name: "Settings", icon: <LuSettings />, path: "/ui-ux/components/settings" },
+      { name: "Calendar", icon: <LuCalendar />, path: "/ui-ux/components/calendar" },
+      { name: "Focus View", icon: <LuFocus />, path: "/ui-ux/components/focus-view" },
+      { name: "Capture", icon: <LuCamera />, path: "/ui-ux/components/capture" },
+      { name: "Date Picker", icon: <LuCalendarDays />, path: "/ui-ux/components/date-picker" },
     ],
   },
   {
     title: "Design System",
     items: [
-      { name: "Style Kit", icon: "🎨", path: "/ui-ux/design-system/style-kit" },
-      { name: "Style Guide 2.0", icon: "📐", path: "/ui-ux/design-system/style-guide" },
+      { name: "Style Kit", icon: <LuPalette />, path: "/ui-ux/design-system/style-kit" },
+      { name: "Style Guide 2.0", icon: <LuRuler />, path: "/ui-ux/design-system/style-guide" },
     ],
   },
 ];
@@ -48,9 +65,9 @@ export function Sidebar() {
   return (
     <aside className={styles.sidebar} aria-label="Control panel navigation">
       <div className={styles.header}>
-        <div className={styles.logo}>B</div>
-        <span className={styles.appTitle}>UI Prototypeit</span>
-        <span className={styles.settingsIcon}>⚙</span>
+        <div className={styles.logo}>UI</div>
+        <span className={styles.appTitle}>UI Prototype</span>
+        <span className={styles.settingsIcon}><LuSettings /></span>
       </div>
 
       {sections.map((section) => (
