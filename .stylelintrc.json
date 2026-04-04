@@ -9,5 +9,14 @@
     "scss/dollar-variable-pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
     "scss/at-mixin-pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
     "color-named": "never"
-  }
+  },
+  "overrides": [
+    {
+      "files": ["**/*.css"],
+      "rules": {
+        "declaration-property-value-no-unknown": true,
+        "function-no-unknown": true
+      }
+    }
+  ]
 }

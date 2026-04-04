@@ -11,19 +11,28 @@ npm run dev          # Dev server at http://localhost:6173
 
 Follow gitflow conventions:
 
+### Temporary branches
+
 | Prefix | Purpose | Example |
 |--------|---------|---------|
 | `feature/` | New feature or component | `feature/dashboard-component` |
+| `enhancement/` | Improvement to existing feature | `enhancement/sidebar-animations` |
 | `fix/` | Bug fix | `fix/sidebar-overflow` |
-| `docs/` | Documentation | `docs/update-readme` |
-| `refactor/` | Code refactoring | `refactor/extract-tokens` |
-| `chore/` | Tooling, deps, config | `chore/update-oxlint` |
+| `bugfix/` | Bug fix (alternative prefix) | `bugfix/token-mismatch` |
+| `hotfix/` | Urgent fix from `main` | `hotfix/critical-auth-error` |
+| `release/` | Release preparation | `release/1.2.0` |
+| `migration/` | Data or schema migration | `migration/rename-tokens` |
+| `revert-` | Revert a previous commit | `revert-abc1234` |
+
+> **Note:** `revert-` uses a dash, not a slash — it matches the format git generates automatically with `git revert`.
 
 ## Git Workflow
 
-1. **Create a feature branch** from `main`:
+1. **Create a branch** from `develop` (or `main` for hotfixes):
    ```bash
-   git checkout -b feature/my-feature main
+   git checkout -b feature/my-feature develop
+   # Hotfixes branch from main:
+   git checkout -b hotfix/critical-fix main
    ```
 
 2. **Use worktrees for parallel work** (recommended):
@@ -36,13 +45,15 @@ Follow gitflow conventions:
    ```
    feat: add dashboard component
    fix: resolve sidebar overflow on mobile
-   docs: update contributing guide
-   refactor: extract color tokens from SCSS
+   enhancement: improve sidebar animation timing
+   hotfix: patch auth redirect loop
    ```
 
-4. **Push and create a PR** targeting `main`:
+4. **Push and create a PR** targeting `develop` (or `main` for hotfixes):
    ```bash
    git push -u origin feature/my-feature
+   gh pr create --base develop
+   # Hotfixes target main directly:
    gh pr create --base main
    ```
 
