@@ -2,6 +2,14 @@
 
 An interactive prototyping environment for Claude Code with macOS-native aesthetics, built for previewing UI components and prototypes inside a simulated desktop experience.
 
+## Screenshots
+
+**Layout A — macOS Desktop (`/`)**
+![macOS Desktop layout](docs/screenshots/layout-desktop.png)
+
+**Layout B — Control Panel (`/ui-ux`)**
+![Control Panel layout](docs/screenshots/layout-control-panel.png)
+
 ## Tech Stack
 
 - **React Router** 7.14 (framework mode, file-based routing)
