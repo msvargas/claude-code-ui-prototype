@@ -71,21 +71,13 @@ If a component violates the [Rules of React](https://react.dev/reference/rules),
 
 ---
 
-## Design Rules (`.claude/rules/`)
+## Rules (`.claude/rules/`)
 
-7 path-scoped rules auto-load when editing frontend files (`app/**/*.{tsx,ts,scss,css}`). They provide always-on design guidance without consuming tokens on non-frontend work.
+19 path-scoped rules in 4 subfolders auto-load based on file type: `design/` (7), `typescript/` (5), `web/` (6), `scss/` (1). Full reference: `docs/rules.md`.
 
-| Rule | Covers |
-|------|--------|
-| `typography.md` | Type scale, font pairing, fluid type, line height, OpenType |
-| `color.md` | OKLCH, palette structure, 60-30-10, tinted neutrals, dark mode |
-| `spacing.md` | 4pt grid, gap over margins, hierarchy, optical adjustments |
-| `interaction-states.md` | 8 states, focus rings, forms, touch targets, empty states |
-| `motion.md` | Duration system, easing tokens, compositor-only, reduced motion |
-| `ux-writing.md` | Button labels, error formula, empty states, terminology (`.tsx` only) |
-| `accessibility.md` | WCAG AA, keyboard nav, ARIA, color independence, zoom |
+@docs/rules.md
 
-Rules tell Claude **how to make it look good**. Skills (`/audit`, `/critique`) tell Claude **how to evaluate** what was built.
+Rules tell Claude **how to make it look good and write it correctly**. Skills (`/audit`, `/critique`) tell Claude **how to evaluate** what was built.
 
 ---
 
