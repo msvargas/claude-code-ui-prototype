@@ -19,12 +19,12 @@
     content: "";
     position: absolute;
     border-radius: 1px;
-    background: rgba(255, 255, 255, 0);
+    background: rgb(255 255 255 / 0%);
     transition: background var(--duration-fast) var(--ease-out-expo);
   }
 
   &:hover::after {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgb(255 255 255 / 15%);
   }
 }
 

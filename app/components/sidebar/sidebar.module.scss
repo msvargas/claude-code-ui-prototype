@@ -2,7 +2,7 @@
   width: var(--sidebar-width);
   height: 100%;
   background: var(--color-sidebar-bg);
-  border-right: 1px solid oklch(100% 0 0 / 0.06);
+  border-right: 1px solid oklch(100% 0 0deg / 6%);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -22,13 +22,13 @@
   width: 26px;
   height: 26px;
   border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, oklch(60% 0.2 250), oklch(55% 0.25 280));
+  background: linear-gradient(135deg, oklch(60% 0.2 250deg), oklch(55% 0.25 280deg));
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: var(--text-sm);
   font-weight: 700;
-  color: white;
+  color: oklch(100% 0 0deg);
 }
 
 .appTitle {
