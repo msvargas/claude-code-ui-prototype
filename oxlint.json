@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nicolo-ribaudo/oxc-project/json-schema/npm/oxlint/configuration_schema.json",
+  "rules": {
+    "no-console": "warn",
+    "no-debugger": "error",
+    "no-unused-vars": "warn",
+    "no-var": "error",
+    "prefer-const": "warn",
+    "eqeqeq": "error",
+    "no-eval": "error",
+    "typescript/no-explicit-any": "warn"
+  },
+  "ignorePatterns": [
+    "node_modules",
+    "build",
+    ".react-router"
+  ]
+}

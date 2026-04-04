@@ -1,15 +1,49 @@
+@use "../../styles/mixins" as m;
+
 .layout {
   display: flex;
   width: 100vw;
   height: 100vh;
-  background: oklch(10% 0.01 270deg);
+  background: var(--color-surface-root);
+}
+
+.menuToggle {
+  position: fixed;
+  top: var(--space-md);
+  left: var(--space-md);
+  z-index: 100;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xl);
+  color: var(--color-text-primary);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out-expo);
+
+  &:hover {
+    background: var(--color-sidebar-hover);
+  }
+
+  @include m.respond-to("md") {
+    display: none;
+  }
 }
 
 .content {
   flex: 1;
   overflow: auto;
-  padding: var(--space-xl);
+  padding: var(--space-lg) var(--space-md);
+  padding-top: calc(var(--space-lg) + 56px);
   display: flex;
   align-items: flex-start;
   justify-content: center;
+
+  @include m.respond-to("md") {
+    padding: var(--space-xl);
+  }
 }

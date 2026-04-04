@@ -61,33 +61,51 @@ const sections: Section[] = [
   },
 ];
 
-export function Sidebar() {
-  return (
-    <aside className={styles.sidebar} aria-label="Control panel navigation">
-      <div className={styles.header}>
-        <div className={styles.logo}>UI</div>
-        <span className={styles.appTitle}>UI Prototype</span>
-        <span className={styles.settingsIcon}><LuSettings /></span>
-      </div>
+interface SidebarProps {
+  isOpen?: boolean;
+  onClose?: () => void;
+}
 
-      {sections.map((section) => (
-        <nav key={section.title} className={styles.section}>
-          <h2 className={styles.sectionTitle}>{section.title}</h2>
-          {section.items.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end={item.path === "/"}
-              className={({ isActive }) =>
-                `${styles.navItem} ${isActive ? styles.active : ""}`
-              }
-            >
-              <span className={styles.navIcon}>{item.icon}</span>
-              {item.name}
-            </NavLink>
-          ))}
-        </nav>
-      ))}
-    </aside>
+export function Sidebar({ isOpen, onClose }: SidebarProps) {
+  return (
+    <>
+      {isOpen && (
+        <div
+          className={styles.backdrop}
+          onClick={onClose}
+          aria-hidden="true"
+        />
+      )}
+      <aside
+        className={`${styles.sidebar} ${isOpen ? styles.open : ""}`}
+        aria-label="Control panel navigation"
+      >
+        <div className={styles.header}>
+          <div className={styles.logo}>UI</div>
+          <span className={styles.appTitle}>UI Prototype</span>
+          <span className={styles.settingsIcon}><LuSettings /></span>
+        </div>
+
+        {sections.map((section) => (
+          <nav key={section.title} className={styles.section}>
+            <h2 className={styles.sectionTitle}>{section.title}</h2>
+            {section.items.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.path === "/"}
+                className={({ isActive }) =>
+                  `${styles.navItem} ${isActive ? styles.active : ""}`
+                }
+                onClick={() => onClose?.()}
+              >
+                <span className={styles.navIcon}>{item.icon}</span>
+                {item.name}
+              </NavLink>
+            ))}
+          </nav>
+        ))}
+      </aside>
+    </>
   );
 }
