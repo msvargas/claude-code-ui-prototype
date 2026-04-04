@@ -26,7 +26,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173).
+Open [http://localhost:6173](http://localhost:6173).
 
 ### Claude Code Setup
 
@@ -240,3 +240,7 @@ Usage: `@design-reviewer review the sidebar component`
 | `npm run build` | Production build |
 | `npm run start` | Serve production build |
 | `npm run typecheck` | Run TypeScript type checking |
+
+## Troubleshooting
+
+**`node: command not found` con NVM + zsh** — ver [docs/troubleshooting-node-nvm-zsh.md](docs/troubleshooting-node-nvm-zsh.md)

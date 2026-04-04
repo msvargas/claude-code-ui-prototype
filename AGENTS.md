@@ -185,3 +185,11 @@ ln -s ../../.agents/skills/<skill-name> <skill-name>
 ```
 
 The `.claude/skills/` directory must contain **only symlinks**. Real content lives in `.agents/skills/`.
+
+---
+
+## Troubleshooting
+
+**`node: command not found` con NVM + zsh** — Claude Code ejecuta comandos en un shell no-interactivo que solo sourcea `~/.zshenv`, no `~/.zshrc`. Si NVM solo está inicializado en `.zshrc`, `node` y `npm` no estarán disponibles.
+
+Solución y detalles completos: [docs/troubleshooting-node-nvm-zsh.md](docs/troubleshooting-node-nvm-zsh.md)
