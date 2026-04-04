@@ -9,6 +9,9 @@ export default defineConfig({
     }),
     reactRouter(),
   ],
+  server: {
+    port: 6173,
+  },
   resolve: {
     tsconfigPaths: true,
   },
