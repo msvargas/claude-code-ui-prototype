@@ -163,17 +163,16 @@ The `/tdd` skill enforces:
 - 80%+ coverage target
 - Incremental red-green-refactor cycles
 
-### 4. Build with Design Skills
+### 4. Build with Design Agents
 
-While implementing, use the design skills:
+The project has 4 specialized agents that automate the design workflow:
 
 ```
-1. /design-heuristics   → Scan heuristics for the component type
-2. ui-ux-pro-max        → Generate design system if needed
-3. Build component       → SCSS Modules + tokens + semantic HTML
-4. /audit or /critique  → Evaluate quality
-5. /ui-ux-reviewer      → Score against Nielsen + Laws of UX + WCAG
-6. /polish              → Final refinements
+1. @design-advisor   → Pre-build: design direction, palette, typography
+2. Build component   → SCSS Modules + tokens + semantic HTML (rules auto-load)
+3. @design-reviewer  → Post-build: score against NNg, Laws of UX, WCAG
+4. @design-polisher  → Polish: fix alignment, spacing, typography, motion
+5. @accessibility-hardener → Harden: WCAG audit, edge cases, responsive
 ```
 
 ### 5. Verify
@@ -182,8 +181,7 @@ After implementation:
 - `npm run build` — must pass
 - `npm run typecheck` — must pass
 - Visual check via Playwright screenshot
-- Run `/audit` for design quality
-- Run `/harden` for accessibility
+- Run `/project-audit` to verify config integrity
 
 ### Full Flow Diagram
 
@@ -193,15 +191,31 @@ User Request
   ├─ /prompt-optimizer → Refine request, map to skills
   ├─ /plan → Architecture + phases (if non-trivial)
   │
-  ├─ For each phase:
+  ├─ For each component/feature:
+  │   ├─ @design-advisor → Design brief (direction, tokens, states)
   │   ├─ /tdd → Write failing test (RED)
-  │   ├─ Implement minimal code (GREEN)
-  │   ├─ Refactor (IMPROVE)
-  │   ├─ /audit → Design quality check
-  │   └─ /verify → Build + typecheck + visual
+  │   ├─ Build → Minimal code to pass (GREEN), refactor (IMPROVE)
+  │   ├─ @design-reviewer → Score & evaluate (read-only)
+  │   ├─ @design-polisher → Fix refinements (writes code)
+  │   └─ @accessibility-hardener → WCAG + edge cases (writes code)
   │
-  └─ Done → commit
+  └─ /project-audit → Verify config → commit
 ```
+
+---
+
+## Agents (`.agents/agents/` → `.claude/agents/`)
+
+4 specialized design agents orchestrate skills into automated workflows:
+
+| Agent | Phase | Skills Loaded | Access | Trigger |
+|-------|-------|---------------|--------|---------|
+| `@design-advisor` | Pre-build | design-heuristics, frontend-design, interface-design | Read-only | Before building any UI component |
+| `@design-reviewer` | Post-build | critique, audit, ui-ux-reviewer, design-heuristics | Read-only | After building, for quality evaluation |
+| `@design-polisher` | Polish | polish, normalize, typeset, arrange, colorize, animate, emil-design-eng | **Write** | When UI works but needs refinement |
+| `@accessibility-hardener` | Harden | wcag-audit-patterns, harden, fixing-accessibility, fixing-motion-performance, adapt | **Write** | Before shipping, for WCAG + edge cases |
+
+Invoke with `@agent-name` in your prompt. Example: `@design-reviewer review the task card component`.
 
 ---
 
@@ -307,4 +321,12 @@ Enforces test-driven development: RED → GREEN → IMPROVE cycle. Targets 80%+ 
 
 ```
 /tdd <feature to implement>
+```
+
+#### project-audit
+
+Audits all skills, rules, agents, symlinks, documentation accuracy, and build health. Reports inventory counts, broken references, and discrepancies.
+
+```
+/project-audit
 ```
