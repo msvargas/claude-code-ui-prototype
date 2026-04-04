@@ -1,12 +1,19 @@
 {
-  "name": "interactive-ui-prototype-template",
+  "name": "claude-code-ui-prototype",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",
     "start": "react-router-serve ./build/server/index.js",
-    "typecheck": "react-router typegen && tsc"
+    "typecheck": "react-router typegen && tsc",
+    "lint": "oxlint . && stylelint 'app/**/*.scss'",
+    "lint:fix": "oxlint --fix . && stylelint --fix 'app/**/*.scss'",
+    "format": "oxlint --fix .",
+    "test": "playwright test",
+    "test:update": "playwright test --update-snapshots",
+    "validate": "npm run typecheck && npm run lint",
+    "postinstall": "lefthook install"
   },
   "dependencies": {
     "@react-router/fs-routes": "^7.14.0",
@@ -19,12 +26,15 @@
     "react-router": "7.14.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.59.1",
     "@react-router/dev": "7.14.0",
     "@rolldown/plugin-babel": "^0.2.2",
     "@types/node": "^22",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "babel-plugin-react-compiler": "^1.0.0",
+    "lefthook": "^2.1.4",
+    "oxlint": "^1.58.0",
     "sass-embedded": "^1.99.0",
     "stylelint": "^17.6.0",
     "stylelint-config-standard-scss": "^17.0.0",

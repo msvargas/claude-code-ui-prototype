@@ -1,3 +1,5 @@
+@use "../../styles/mixins" as m;
+
 .layout {
   display: flex;
   align-items: center;
@@ -5,5 +7,9 @@
   width: 100vw;
   height: 100vh;
   padding-top: var(--menubar-height);
-  padding-bottom: calc(var(--swatch-bar-height) + var(--space-md));
+  padding-bottom: 0;
+
+  @include m.respond-to("md") {
+    padding-bottom: calc(var(--swatch-bar-height) + var(--space-md));
+  }
 }

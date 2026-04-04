@@ -7,3 +7,5 @@ __pycache__/
 /.react-router/
 /build/
 .playwright-mcp/
+/test-results/
+/playwright-report/

@@ -53,11 +53,11 @@ Mover la inicialización de NVM a `~/.zshenv` para que esté disponible en **tod
 # ~/.zshenv
 
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" --no-use
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 ```
 
-> **Nota sobre `--no-use`:** Inicializa NVM sin activar la versión default. Esto mantiene rápido el startup en shells no-interactivos. Si necesitás la versión default activa en todos los contextos, remové el flag.
+> **Nota sobre `--no-use`:** Existe un flag `--no-use` que inicializa NVM sin activar la versión default. **No lo uses** — aunque ahorra ~50-100ms de startup, causa que `node` y `npm` no estén disponibles en shells no-interactivos (Claude Code, CI, Playwright, lefthook, etc.), lo cual obliga a workarounds con `source ~/.nvm/nvm.sh` en cada comando. El costo de startup sin `--no-use` es mínimo y elimina toda una clase de problemas.
 
 ### Paso 2 — Verificar sin reiniciar la terminal
 

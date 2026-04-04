@@ -1,40 +1,126 @@
+/* ==========================================================================
+   Design Tokens — Dark mode default, light mode via prefers-color-scheme
+   ========================================================================== */
+
 :root {
-  /* Surface & Background */
-  --color-desktop-bg: 
+  /* ---------------------------------------------------------------------------
+     Surface & Background
+     --------------------------------------------------------------------------- */
+  --color-desktop-bg:
     radial-gradient(ellipse at 20% 50%, #3B1068 0%, transparent 60%),
     radial-gradient(ellipse at 80% 30%, #7B1FA2 0%, transparent 55%),
     radial-gradient(ellipse at 60% 80%, #C2185B 0%, transparent 50%),
     #08060F;
-  --color-window-bg: oklch(20% 0.02 270);
-  --color-window-chrome: oklch(15% 0.01 270);
-  --color-menubar-bg: oklch(12% 0.01 270 / 0.85);
-  --color-sidebar-bg: oklch(14% 0.01 270);
-  --color-sidebar-hover: oklch(22% 0.02 270);
-  --color-sidebar-active: oklch(28% 0.03 270);
+  --color-window-bg: oklch(20% 0.02 270deg);
+  --color-window-chrome: oklch(15% 0.01 270deg);
+  --color-menubar-bg: oklch(12% 0.01 270deg / 85%);
+  --color-sidebar-bg: oklch(14% 0.01 270deg);
+  --color-sidebar-hover: oklch(22% 0.02 270deg);
+  --color-sidebar-active: oklch(28% 0.03 270deg);
 
-  /* Text */
-  --color-text-primary: oklch(95% 0 0);
-  --color-text-secondary: oklch(70% 0 0);
-  --color-text-muted: oklch(50% 0 0);
+  /* Extended surfaces (previously hardcoded in SCSS modules) */
+  --color-surface-root: oklch(10% 0.01 270deg);
+  --color-surface-card: oklch(16% 0.02 270deg);
+  --color-surface-inset: oklch(18% 0.02 270deg);
+  --color-surface-toolbar: oklch(15% 0.01 270deg / 75%);
+  --color-surface-code: oklch(100% 0 0deg / 6%);
 
-  /* Accent */
-  --color-accent: oklch(68% 0.21 250);
+  /* ---------------------------------------------------------------------------
+     Text
+     --------------------------------------------------------------------------- */
+  --color-text-primary: oklch(95% 0 0deg);
+  --color-text-secondary: oklch(70% 0 0deg);
+  --color-text-muted: oklch(50% 0 0deg);
+  --color-text-on-accent: oklch(100% 0 0deg);
+  --color-text-inverse: oklch(15% 0.01 250deg);
 
-  /* Traffic Lights */
-  --color-traffic-close: oklch(65% 0.22 25);
-  --color-traffic-minimize: oklch(78% 0.18 85);
-  --color-traffic-maximize: oklch(72% 0.19 145);
-  --color-traffic-inactive: oklch(35% 0.01 0);
+  /* ---------------------------------------------------------------------------
+     Accent
+     --------------------------------------------------------------------------- */
+  --color-accent: oklch(68% 0.21 250deg);
+  --color-accent-hover: oklch(72% 0.23 250deg);
+  --color-accent-subtle: oklch(68% 0.21 250deg / 15%);
 
-  /* Prototype area — swatchable */
-  --color-prototype-bg: oklch(55% 0.25 30);
-  --color-prototype-text: oklch(98% 0 0);
+  /* Accent gradient (sidebar logo) */
+  --color-accent-gradient-start: oklch(60% 0.2 250deg);
+  --color-accent-gradient-end: oklch(55% 0.25 280deg);
 
-  /* Shadows */
-  --shadow-window: 0 20px 60px oklch(0% 0 0 / 0.5), 0 8px 20px oklch(0% 0 0 / 0.3);
-  --shadow-menubar: 0 1px 0 oklch(100% 0 0 / 0.05);
+  /* ---------------------------------------------------------------------------
+     Borders
+     --------------------------------------------------------------------------- */
+  --color-border-subtle: oklch(100% 0 0deg / 6%);
+  --color-border-default: oklch(100% 0 0deg / 10%);
+  --color-border-hover: oklch(100% 0 0deg / 12%);
+  --color-border-strong: oklch(100% 0 0deg / 20%);
+  --color-border-active: oklch(100% 0 0deg / 60%);
 
-  /* Spacing */
+  /* ---------------------------------------------------------------------------
+     Overlays & Translucent fills
+     --------------------------------------------------------------------------- */
+  --color-fill-subtle: oklch(100% 0 0deg / 4%);
+  --color-fill-muted: oklch(100% 0 0deg / 5%);
+  --color-fill-hover: oklch(100% 0 0deg / 8%);
+
+  /* ---------------------------------------------------------------------------
+     Semantic Colors
+     --------------------------------------------------------------------------- */
+
+  /* Success */
+  --color-success: oklch(72% 0.19 145deg);
+  --color-success-subtle-bg: oklch(72% 0.19 145deg / 15%);
+  --color-success-text: oklch(78% 0.16 145deg);
+
+  /* Warning */
+  --color-warning: oklch(78% 0.18 85deg);
+  --color-warning-subtle-bg: oklch(65% 0.18 85deg / 20%);
+  --color-warning-text: oklch(78% 0.15 85deg);
+
+  /* Error / Danger */
+  --color-error: oklch(65% 0.22 25deg);
+  --color-error-subtle-bg: oklch(55% 0.22 25deg / 20%);
+  --color-error-text: oklch(70% 0.2 25deg);
+
+  /* Info */
+  --color-info: oklch(68% 0.15 250deg);
+  --color-info-subtle-bg: oklch(60% 0.15 200deg / 15%);
+  --color-info-text: oklch(70% 0.12 200deg);
+
+  /* ---------------------------------------------------------------------------
+     Traffic Lights (same in both modes — macOS convention)
+     --------------------------------------------------------------------------- */
+  --color-traffic-close: oklch(65% 0.22 25deg);
+  --color-traffic-minimize: oklch(78% 0.18 85deg);
+  --color-traffic-maximize: oklch(72% 0.19 145deg);
+  --color-traffic-inactive: oklch(35% 0.01 0deg);
+
+  /* ---------------------------------------------------------------------------
+     Prototype area — swatchable (unchanged by color scheme)
+     --------------------------------------------------------------------------- */
+  --color-prototype-bg: oklch(55% 0.25 30deg);
+  --color-prototype-text: oklch(98% 0 0deg);
+
+  /* ---------------------------------------------------------------------------
+     Shadows
+     --------------------------------------------------------------------------- */
+  --shadow-sm: 0 1px 3px oklch(0% 0 0deg / 20%), 0 1px 2px oklch(0% 0 0deg / 15%);
+  --shadow-md: 0 4px 12px oklch(0% 0 0deg / 30%), 0 2px 4px oklch(0% 0 0deg / 20%);
+  --shadow-lg: 0 12px 40px oklch(0% 0 0deg / 40%), 0 4px 12px oklch(0% 0 0deg / 25%);
+  --shadow-window: 0 20px 60px oklch(0% 0 0deg / 50%), 0 8px 20px oklch(0% 0 0deg / 30%);
+  --shadow-menubar: 0 1px 0 oklch(100% 0 0deg / 5%);
+
+  /* Swatch-specific shadows */
+  --shadow-swatch-hover: 0 4px 12px oklch(0% 0 0deg / 30%);
+  --shadow-swatch-active: 0 2px 8px oklch(0% 0 0deg / 25%);
+
+  /* ---------------------------------------------------------------------------
+     Focus
+     --------------------------------------------------------------------------- */
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-ring-offset: 2px;
+
+  /* ---------------------------------------------------------------------------
+     Spacing (4px base grid)
+     --------------------------------------------------------------------------- */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
@@ -42,18 +128,27 @@
   --space-xl: 32px;
   --space-2xl: 48px;
 
-  /* Radii */
+  /* ---------------------------------------------------------------------------
+     Radii
+     --------------------------------------------------------------------------- */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
 
-  /* Timing */
+  /* ---------------------------------------------------------------------------
+     Timing & Easing
+     --------------------------------------------------------------------------- */
   --duration-fast: 120ms;
   --duration-normal: 250ms;
+  --duration-exit: 90ms;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-expo: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
 
-  /* Typography */
-  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  /* ---------------------------------------------------------------------------
+     Typography
+     --------------------------------------------------------------------------- */
+  --font-system: -apple-system, blinkmacsystemfont, "SF Pro Text", "Helvetica Neue", sans-serif;
   --font-mono: "SF Mono", ui-monospace, monospace;
   --text-xs: 11px;
   --text-sm: 13px;
@@ -62,6 +157,10 @@
   --text-xl: 20px;
   --text-2xl: 28px;
   --text-hero: clamp(2.5rem, 1rem + 5vw, 5rem);
+
+  /* ---------------------------------------------------------------------------
+     Component dimensions
+     --------------------------------------------------------------------------- */
 
   /* Menubar */
   --menubar-height: 32px;
@@ -86,18 +185,134 @@
   --icon-md: 17px;
   --icon-lg: 18px;
 
-  /* Menu bar */
+  /* ---------------------------------------------------------------------------
+     Menu bar (component-level tokens)
+     --------------------------------------------------------------------------- */
   --menubar-font-size: var(--text-sm);
   --menubar-font-weight: 400;
-  --menubar-bg: rgba(0, 0, 0, 0.5);
-  --menubar-text-color: rgba(255, 255, 255, 0.85);
-  --menubar-hover-bg: rgba(255, 255, 255, 0.12);
-  --menubar-border: 1px solid rgba(255, 255, 255, 0.05);
+  --menubar-bg: oklch(0% 0 0deg / 50%);
+  --menubar-text-color: oklch(100% 0 0deg / 85%);
+  --menubar-hover-bg: oklch(100% 0 0deg / 12%);
+  --menubar-border: 1px solid oklch(100% 0 0deg / 5%);
+  --menubar-icon-color: oklch(100% 0 0deg / 95%);
+  --menubar-status-icon-color: oklch(100% 0 0deg / 35%);
+
+  /* ---------------------------------------------------------------------------
+     Resize handles
+     --------------------------------------------------------------------------- */
+  --color-resize-handle: oklch(100% 0 0deg / 0%);
+  --color-resize-handle-hover: oklch(100% 0 0deg / 15%);
 }
+
+/* ==========================================================================
+   Light mode
+   ========================================================================== */
+
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Surface & Background */
+    --color-desktop-bg:
+      radial-gradient(ellipse at 20% 50%, oklch(85% 0.08 300deg) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, oklch(90% 0.06 280deg) 0%, transparent 55%),
+      radial-gradient(ellipse at 60% 80%, oklch(92% 0.05 340deg) 0%, transparent 50%),
+      oklch(97% 0.005 250deg);
+    --color-window-bg: oklch(99% 0.003 250deg);
+    --color-window-chrome: oklch(95% 0.005 250deg);
+    --color-menubar-bg: oklch(99% 0.003 250deg / 80%);
+    --color-sidebar-bg: oklch(98% 0.004 250deg);
+    --color-sidebar-hover: oklch(94% 0.008 250deg);
+    --color-sidebar-active: oklch(91% 0.012 250deg);
+
+    /* Extended surfaces */
+    --color-surface-root: oklch(97% 0.005 250deg);
+    --color-surface-card: oklch(99% 0.003 250deg);
+    --color-surface-inset: oklch(96% 0.006 250deg);
+    --color-surface-toolbar: oklch(98% 0.004 250deg / 80%);
+    --color-surface-code: oklch(0% 0 0deg / 4%);
+
+    /* Text */
+    --color-text-primary: oklch(15% 0.01 250deg);
+    --color-text-secondary: oklch(40% 0.01 250deg);
+    --color-text-muted: oklch(55% 0.008 250deg);
+    --color-text-on-accent: oklch(100% 0 0deg);
+    --color-text-inverse: oklch(95% 0 0deg);
+
+    /* Accent — slightly desaturated for light backgrounds */
+    --color-accent: oklch(52% 0.18 250deg);
+    --color-accent-hover: oklch(48% 0.2 250deg);
+    --color-accent-subtle: oklch(52% 0.18 250deg / 12%);
+
+    /* Accent gradient (sidebar logo) */
+    --color-accent-gradient-start: oklch(52% 0.17 250deg);
+    --color-accent-gradient-end: oklch(48% 0.22 280deg);
+
+    /* Borders */
+    --color-border-subtle: oklch(0% 0 0deg / 6%);
+    --color-border-default: oklch(0% 0 0deg / 10%);
+    --color-border-hover: oklch(0% 0 0deg / 15%);
+    --color-border-strong: oklch(0% 0 0deg / 20%);
+    --color-border-active: oklch(0% 0 0deg / 40%);
+
+    /* Overlays & Translucent fills */
+    --color-fill-subtle: oklch(0% 0 0deg / 3%);
+    --color-fill-muted: oklch(0% 0 0deg / 5%);
+    --color-fill-hover: oklch(0% 0 0deg / 7%);
+
+    /* Semantic — Success */
+    --color-success: oklch(52% 0.16 145deg);
+    --color-success-subtle-bg: oklch(52% 0.16 145deg / 10%);
+    --color-success-text: oklch(40% 0.14 145deg);
+
+    /* Semantic — Warning */
+    --color-warning: oklch(62% 0.16 85deg);
+    --color-warning-subtle-bg: oklch(62% 0.16 85deg / 12%);
+    --color-warning-text: oklch(45% 0.14 85deg);
+
+    /* Semantic — Error */
+    --color-error: oklch(55% 0.2 25deg);
+    --color-error-subtle-bg: oklch(55% 0.2 25deg / 10%);
+    --color-error-text: oklch(42% 0.18 25deg);
+
+    /* Semantic — Info */
+    --color-info: oklch(52% 0.14 250deg);
+    --color-info-subtle-bg: oklch(52% 0.14 200deg / 10%);
+    --color-info-text: oklch(40% 0.12 200deg);
+
+    /* Traffic lights — unchanged (macOS convention) */
+
+    /* Prototype area — unchanged (SwatchBar controls independently) */
+
+    /* Shadows — softer for light mode */
+    --shadow-sm: 0 1px 3px oklch(0% 0 0deg / 8%), 0 1px 2px oklch(0% 0 0deg / 5%);
+    --shadow-md: 0 4px 12px oklch(0% 0 0deg / 10%), 0 2px 4px oklch(0% 0 0deg / 6%);
+    --shadow-lg: 0 12px 40px oklch(0% 0 0deg / 12%), 0 4px 12px oklch(0% 0 0deg / 8%);
+    --shadow-window: 0 20px 60px oklch(0% 0 0deg / 12%), 0 8px 20px oklch(0% 0 0deg / 8%);
+    --shadow-menubar: 0 1px 0 oklch(0% 0 0deg / 8%);
+    --shadow-swatch-hover: 0 4px 12px oklch(0% 0 0deg / 12%);
+    --shadow-swatch-active: 0 2px 8px oklch(0% 0 0deg / 10%);
+
+    /* Menu bar */
+    --menubar-bg: oklch(99% 0.003 250deg / 72%);
+    --menubar-text-color: oklch(15% 0.01 250deg / 85%);
+    --menubar-hover-bg: oklch(0% 0 0deg / 8%);
+    --menubar-border: 1px solid oklch(0% 0 0deg / 8%);
+    --menubar-icon-color: oklch(15% 0.01 250deg / 90%);
+    --menubar-status-icon-color: oklch(15% 0.01 250deg / 40%);
+
+    /* Resize handles */
+    --color-resize-handle: oklch(0% 0 0deg / 0%);
+    --color-resize-handle-hover: oklch(0% 0 0deg / 10%);
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0ms;
     --duration-normal: 0ms;
+    --duration-exit: 0ms;
   }
 }

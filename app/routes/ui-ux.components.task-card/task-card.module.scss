@@ -36,14 +36,14 @@
   display: flex;
   gap: var(--space-md);
   padding: var(--space-md);
-  background: oklch(16% 0.02 270deg);
-  border: 1px solid oklch(100% 0 0deg / 6%);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-md);
   transition: border-color var(--duration-fast) var(--ease-out-expo),
               opacity var(--duration-normal) var(--ease-out-expo);
 
   &:hover {
-    border-color: oklch(100% 0 0deg / 12%);
+    border-color: var(--color-border-hover);
   }
 
   &.completed {
@@ -59,7 +59,7 @@
   width: 22px;
   height: 22px;
   border-radius: var(--radius-sm);
-  border: 2px solid oklch(100% 0 0deg / 20%);
+  border: 2px solid var(--color-border-strong);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -72,13 +72,13 @@
 
   &:hover {
     border-color: var(--color-accent);
-    background: oklch(100% 0 0deg / 4%);
+    background: var(--color-fill-subtle);
   }
 }
 
 .completed .checkbox {
   border-color: var(--color-accent);
-  background: oklch(68% 0.21 250deg / 15%);
+  background: var(--color-accent-subtle);
 }
 
 .cardContent {
@@ -118,18 +118,18 @@
 }
 
 .high {
-  background: oklch(55% 0.22 25deg / 20%);
-  color: oklch(70% 0.2 25deg);
+  background: var(--color-error-subtle);
+  color: var(--color-error);
 }
 
 .medium {
-  background: oklch(65% 0.18 85deg / 20%);
-  color: oklch(78% 0.15 85deg);
+  background: var(--color-warning-subtle);
+  color: var(--color-warning);
 }
 
 .low {
-  background: oklch(60% 0.15 200deg / 15%);
-  color: oklch(70% 0.12 200deg);
+  background: var(--color-info-subtle);
+  color: var(--color-info);
 }
 
 .cardMeta {
@@ -159,7 +159,7 @@
   gap: 3px;
   font-size: 10px;
   padding: 2px var(--space-sm);
-  background: oklch(100% 0 0deg / 5%);
+  background: var(--color-fill-muted);
   border-radius: var(--radius-sm);
   color: var(--color-text-muted);
 }

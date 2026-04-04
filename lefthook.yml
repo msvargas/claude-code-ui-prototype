@@ -1,0 +1,24 @@
+pre-commit:
+  parallel: true
+  commands:
+    typecheck:
+      glob: "*.{ts,tsx}"
+      run: zsh -c 'npx react-router typegen && npx tsc --noEmit --pretty false'
+    oxlint:
+      glob: "*.{ts,tsx,js,jsx}"
+      run: zsh -c 'npx oxlint --fix {staged_files}'
+      stage_fixed: true
+    stylelint:
+      glob: "*.{scss,css}"
+      run: zsh -c 'npx stylelint --fix {staged_files}'
+      stage_fixed: true
+
+pre-push:
+  commands:
+    typecheck:
+      run: zsh -c 'npm run typecheck'
+    lint:
+      run: zsh -c 'npm run lint'
+    # Uncomment when visual regression baselines are committed:
+    # visual-tests:
+    #   run: zsh -c 'npm test'

@@ -11,6 +11,7 @@
 
 html,
 body {
+  color-scheme: light dark;
   height: 100%;
   overflow: hidden;
   background: var(--color-desktop-bg);

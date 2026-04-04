@@ -18,6 +18,9 @@ An interactive prototyping environment for Claude Code with macOS-native aesthet
 - **React Compiler** — auto-memoization via `babel-plugin-react-compiler` + `@rolldown/plugin-babel`
 - **SCSS Modules** + CSS custom properties for theming
 - **react-icons** (Lucide + FontAwesome)
+- **Oxlint** — fast linter for TypeScript/React (replaces ESLint + Prettier)
+- **Stylelint** — SCSS linting with `stylelint-config-standard-scss`
+- **Lefthook** — git hooks for pre-commit validation
 
 ## Getting Started
 
@@ -27,6 +30,17 @@ npm run dev
 ```
 
 Open [http://localhost:6173](http://localhost:6173).
+
+### Development Setup
+
+After cloning, `npm install` automatically installs [lefthook](https://github.com/evilmartians/lefthook) git hooks:
+
+- **pre-commit**: typecheck + oxlint + stylelint (parallel, auto-fixes staged files)
+- **pre-push**: full typecheck + lint
+
+If hooks didn't install, run: `npx lefthook install --force`
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full git workflow.
 
 ### Claude Code Setup
 
@@ -205,6 +219,16 @@ The compiler enforces the [Rules of React](https://react.dev/reference/rules). I
 
 All in `app/styles/tokens.css`. Components reference tokens — **never hardcode values**.
 
+## Dark / Light Mode
+
+The UI responds to `prefers-color-scheme` automatically — no toggle button needed. All tokens in `tokens.css` have light-mode overrides via `@media (prefers-color-scheme: light)`. In Claude Preview, use the browser bar toggle to switch. The SwatchBar palette switching is independent and works in both modes.
+
+## Responsive
+
+The layouts adapt to mobile viewports via CSS media queries (`768px` breakpoint):
+- **Desktop layout**: window goes full-viewport, menu items and swatch bar hide
+- **Control panel**: sidebar becomes an off-canvas overlay with hamburger toggle
+
 ## Design Agents
 
 4 agents automate the design workflow for non-designer engineers:
@@ -239,7 +263,11 @@ Usage: `@design-reviewer review the sidebar component`
 | `npm run dev` | Start dev server with HMR |
 | `npm run build` | Production build |
 | `npm run start` | Serve production build |
-| `npm run typecheck` | Run TypeScript type checking |
+| `npm run typecheck` | TypeScript type checking (with route type generation) |
+| `npm run lint` | Run oxlint + stylelint |
+| `npm run lint:fix` | Auto-fix lint issues |
+| `npm run format` | Format code with oxlint |
+| `npm run validate` | Full validation (typecheck + lint) |
 
 ## Troubleshooting
 

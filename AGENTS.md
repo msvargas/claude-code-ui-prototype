@@ -5,9 +5,10 @@ Interactive prototyping environment with macOS-native aesthetics. Use this templ
 ## Quick Start
 
 ```bash
-npm install
-npm run dev    # Dev server at http://localhost:5173
-npm run build  # Production build
+npm install          # Installs deps + lefthook git hooks
+npm run dev          # Dev server at http://localhost:6173
+npm run build        # Production build
+npm run validate     # Full check: typecheck + lint
 ```
 
 ## Required Plugins
@@ -124,10 +125,18 @@ The project has 4 specialized agents that automate the design workflow:
 ### 5. Verify
 
 After implementation:
+- `npm run validate` — must pass (typecheck + lint)
 - `npm run build` — must pass
-- `npm run typecheck` — must pass
-- Visual check via Playwright screenshot
+- Visual check via Claude Preview (test both dark/light mode and mobile)
 - Run `/project-audit` to verify config integrity
+
+### 6. Git Workflow
+
+Follow [CONTRIBUTING.md](CONTRIBUTING.md) for branching and commit conventions:
+- Use **gitflow-style branches**: `feat/`, `fix/`, `docs/`, `refactor/`, `chore/`
+- Use **worktrees** for parallel feature work: `/worktree` in Claude Code or `git worktree add`
+- **Lefthook** pre-commit hooks run automatically (typecheck + oxlint + stylelint)
+- **Never use `--no-verify`** — it's blocked by Claude Code hooks
 
 ### Full Flow Diagram
 
