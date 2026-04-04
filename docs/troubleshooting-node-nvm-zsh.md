@@ -72,9 +72,66 @@ zsh -c 'which npm'
 
 Los tres comandos deberían devolver paths válidos bajo `~/.nvm/versions/node/...`.
 
-### Paso 3 — Reiniciar Claude Code
+### Paso 3 — Configurar `env.PATH` en `~/.claude/settings.json`
+
+El paso anterior (`.zshenv`) soluciona `zsh -c` y shells nuevos, pero **el Bash tool de Claude Code no lee `~/.zshenv`** — usa un entorno capturado del terminal que lo lanzó. La herramienta `defaultShell` solo acepta `bash` o `powershell` (no `zsh`).
+
+La solución definitiva: agregar `PATH` explícitamente en la configuración global:
+
+```json
+// ~/.claude/settings.json
+{
+  "env": {
+    "PATH": "/Users/TU_USUARIO/.nvm/versions/node/v24.13.1/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+  }
+}
+```
+
+> **Nota:** Esto requiere reiniciar Claude Code para tomar efecto. Cuando cambies de versión de Node con `nvm alias default X`, actualizá este path también.
+
+### Paso 4 — Reiniciar Claude Code
 
 Cerrar y volver a abrir Claude Code para que tome el nuevo entorno.
+
+### Paso 5 — Verificar que funciona
+
+```bash
+# Dentro de Claude Code (Bash tool):
+which node && node --version && which npm
+```
+
+Si devuelve paths bajo `~/.nvm/versions/node/...`, está correcto.
+
+---
+
+## Herramientas externas: lefthook, Playwright, Claude Preview
+
+El `env.PATH` solo afecta al Bash tool de Claude Code. Otras herramientas que spawnean procesos tienen su propio contexto:
+
+| Herramienta | Spawner | Solución |
+|-------------|---------|----------|
+| **Claude Code Bash tool** | Entorno interno | `env.PATH` en `~/.claude/settings.json` |
+| **Claude Preview** (`launch.json`) | Spawn directo | `/bin/zsh -c "npm run dev"` como `runtimeExecutable`+`runtimeArgs` |
+| **Lefthook** (git hooks) | `/bin/sh` | `zsh -c 'npx ...'` wrapper por comando |
+| **Playwright** (`webServer`) | `child_process` | `zsh -c 'npm run dev'` en `command` |
+
+Ejemplo de `launch.json` para Claude Preview:
+```json
+{
+  "runtimeExecutable": "/bin/zsh",
+  "runtimeArgs": ["-c", "npm run dev"],
+  "port": 6173
+}
+```
+
+Ejemplo de `lefthook.yml`:
+```yaml
+stylelint:
+  glob: "*.{scss,css}"
+  run: zsh -c 'npx stylelint --fix {staged_files}'
+```
+
+En todos los casos, `zsh -c` fuerza la lectura de `~/.zshenv` → NVM se carga → `node`/`npm`/`npx` están en PATH.
 
 ---
 

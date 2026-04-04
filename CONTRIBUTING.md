@@ -11,13 +11,6 @@ npm run dev          # Dev server at http://localhost:6173
 
 Follow gitflow conventions:
 
-### Permanent branches
-
-| Branch | Purpose |
-|--------|---------|
-| `main` | Production — always stable |
-| `develop` | Integration — PRs target here |
-
 ### Temporary branches
 
 | Prefix | Purpose | Example |

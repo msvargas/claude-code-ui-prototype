@@ -13,6 +13,11 @@ pre-commit:
       run: zsh -c 'npx stylelint --fix {staged_files}'
       stage_fixed: true
 
+post-checkout:
+  commands:
+    clean-stylelint-cache:
+      run: rm -f .stylelintcache
+
 pre-push:
   commands:
     typecheck:
