@@ -204,7 +204,7 @@ User Request
 
 ---
 
-## Agents (`.agents/agents/` → `.claude/agents/`)
+## Agents (`.claude/agents/`)
 
 4 specialized design agents orchestrate skills into automated workflows:
 

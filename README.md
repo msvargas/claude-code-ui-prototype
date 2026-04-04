@@ -96,16 +96,22 @@ app/
 │   ├── motion.md
 │   ├── ux-writing.md
 │   └── accessibility.md
-└── skills/ → symlinks to .agents/skills/ # All skills (37 total)
+├── agents/                               # Custom agents (4 design agents)
+│   ├── design-advisor.md
+│   ├── design-reviewer.md
+│   ├── design-polisher.md
+│   └── accessibility-hardener.md
+└── skills/ → symlinks to .agents/skills/ # All skills (36 total)
 
-.agents/skills/                           # Skill source files
-├── Impeccable (21 skills)                # Design quality commands
-├── ui-ux-pro-max/                        # Design system generator
-├── design-heuristics/                    # Nielsen + Laws of UX + cognitive biases
-├── ui-ux-reviewer/                       # NNg + HIG + WCAG scoring
-├── prompt-optimizer/                     # Prompt refinement
-├── tdd-workflow/                         # TDD enforcement
-└── (8 more from ui-skills + Emil)        # Accessibility, motion, interaction, etc.
+.agents/skills/                               # Skill source files (36 total)
+    ├── Impeccable (21 skills)            # Design quality commands
+    ├── ui-ux-pro-max/                    # Design system generator
+    ├── design-heuristics/                # Nielsen + Laws of UX + cognitive biases
+    ├── ui-ux-reviewer/                   # NNg + HIG + WCAG scoring
+    ├── project-audit/                    # Config completeness audit
+    ├── prompt-optimizer/                 # Prompt refinement
+    ├── tdd-workflow/                     # TDD enforcement
+    └── (8 more from ui-skills + Emil)    # Accessibility, motion, interaction, etc.
 ```
 
 ## Layouts
@@ -174,6 +180,19 @@ Fullscreen view (no menu bar) with:
 ## Design Tokens
 
 All in `app/styles/tokens.css`. Components reference tokens — **never hardcode values**.
+
+## Design Agents
+
+4 agents automate the design workflow for non-designer engineers:
+
+| Agent | When | What it does |
+|-------|------|-------------|
+| `@design-advisor` | Before building | Design brief: direction, palette, typography, states |
+| `@design-reviewer` | After building | Scores against Nielsen's 10, Laws of UX, WCAG |
+| `@design-polisher` | After review | Fixes spacing, alignment, typography, motion |
+| `@accessibility-hardener` | Before shipping | WCAG 2.2 audit + edge case hardening |
+
+Usage: `@design-reviewer review the sidebar component`
 
 ## Design Rules
 
