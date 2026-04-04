@@ -1,6 +1,6 @@
-# Interactive UI Prototype Layout
+# Claude Code UI Prototype
 
-An interactive prototyping environment with macOS-native aesthetics, built for previewing UI components and prototypes inside a simulated desktop experience.
+An interactive prototyping environment for Claude Code with macOS-native aesthetics, built for previewing UI components and prototypes inside a simulated desktop experience.
 
 ## Tech Stack
 
