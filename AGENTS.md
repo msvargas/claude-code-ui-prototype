@@ -133,7 +133,7 @@ After implementation:
 ### 6. Git Workflow
 
 Follow [CONTRIBUTING.md](CONTRIBUTING.md) for branching and commit conventions:
-- Use **gitflow-style branches**: `feat/`, `fix/`, `docs/`, `refactor/`, `chore/`
+- Use **gitflow branches**: `feature/`, `enhancement/`, `fix/`, `bugfix/`, `hotfix/`, `release/`, `migration/`, `revert-` (see [CONTRIBUTING.md](CONTRIBUTING.md) for full reference)
 - Use **worktrees** for parallel feature work: `/worktree` in Claude Code or `git worktree add`
 - **Lefthook** pre-commit hooks run automatically (typecheck + oxlint + stylelint)
 - **Never use `--no-verify`** — it's blocked by Claude Code hooks
