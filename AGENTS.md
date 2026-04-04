@@ -31,8 +31,23 @@ Plugins can't be auto-installed — each team member must run these once:
 - React Router 7.14 (framework mode, file-based routing via `@react-router/fs-routes`)
 - Vite 8.0 (Rolldown)
 - React 19 + TypeScript strict
+- **React Compiler** (`babel-plugin-react-compiler` via `@rolldown/plugin-babel`)
 - SCSS Modules + CSS custom properties (tokens in `app/styles/tokens.css`)
 - `react-icons/lu` (Lucide) for icons, `react-icons/fa` for Apple icon
+
+## React Compiler
+
+The React Compiler is **enabled project-wide**. It auto-memoizes components and hooks at build time — no manual `useMemo`, `useCallback`, or `React.memo` needed.
+
+**Coding rules enforced by the compiler:**
+
+- Never mutate props, state, or values derived from them during render
+- Never call hooks conditionally or inside loops
+- Keep all side effects inside `useEffect` or event handlers
+
+If a component violates the [Rules of React](https://react.dev/reference/rules), the compiler skips it safely and emits a warning. To explicitly opt a function out, add `"use no memo"` as its first line.
+
+**Do not add manual memoization** (`useMemo`, `useCallback`, `React.memo`) to new components — the compiler makes them redundant and they add noise.
 
 ## Two Layouts
 

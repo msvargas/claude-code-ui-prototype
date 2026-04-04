@@ -7,6 +7,7 @@ An interactive prototyping environment with macOS-native aesthetics, built for p
 - **React Router** 7.14 (framework mode, file-based routing)
 - **Vite** 8.0 (with Rolldown)
 - **React** 19 + **TypeScript** (strict)
+- **React Compiler** — auto-memoization via `babel-plugin-react-compiler` + `@rolldown/plugin-babel`
 - **SCSS Modules** + CSS custom properties for theming
 - **react-icons** (Lucide + FontAwesome)
 
@@ -176,6 +177,21 @@ Fullscreen view (no menu bar) with:
 | `name.child` | Nested route | `ui-ux._index` → child of `ui-ux` |
 | `$param` | Dynamic segment | `ui-ux.$category.$name` → `/ui-ux/:category/:name` |
 | `folder/route.tsx` | Folder convention | Co-locate SCSS + helpers alongside route |
+
+## React Compiler
+
+The [React Compiler](https://react.dev/learn/react-compiler) is enabled project-wide via `@rolldown/plugin-babel` (Vite 8 / Rolldown native).
+
+**What it does:** Automatically memoizes components and values at build time. You do not need to write `useMemo`, `useCallback`, or `React.memo` manually — the compiler handles it.
+
+**Rules to follow:**
+- Do not mutate props, state, or values derived from them during render
+- Do not call hooks conditionally or inside loops
+- Keep side effects in `useEffect` or event handlers — never in render
+
+The compiler enforces the [Rules of React](https://react.dev/reference/rules). If a component violates them, the compiler skips it (safe fallback) and logs a warning. Add `"use no memo"` as the first line of a function body to explicitly opt it out.
+
+**Verification:** After `npm run build`, the output includes a `compiler-runtime-*.js` chunk and `memo_cache_sentinel` artifacts in component bundles. In dev, React DevTools shows **Memo** badges on compiled components.
 
 ## Design Tokens
 
