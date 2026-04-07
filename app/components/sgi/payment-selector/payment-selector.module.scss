@@ -1,0 +1,41 @@
+.paymentSelector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.option {
+  padding: 8px 6px;
+  border: 1.5px solid var(--sgi-color-border);
+  border-radius: 6px;
+  background: var(--sgi-color-card);
+  text-align: center;
+  font-family: var(--sgi-font-primary);
+  font-size: 12px;
+  font-weight: var(--sgi-font-weight-medium);
+  color: var(--sgi-color-muted);
+  cursor: pointer;
+  min-height: 44px;
+  transition:
+    border-color var(--sgi-duration-fast, 150ms) ease,
+    color var(--sgi-duration-fast, 150ms) ease,
+    background var(--sgi-duration-fast, 150ms) ease;
+
+  &:hover:not(.optionActive) {
+    border-color: var(--sgi-color-primary-300);
+    color: var(--sgi-color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 1px;
+  }
+}
+
+.optionActive {
+  border-width: 2px;
+  border-color: var(--sgi-color-primary);
+  background: var(--sgi-color-info-bg);
+  color: var(--sgi-color-primary);
+  font-weight: var(--sgi-font-weight-semibold);
+}

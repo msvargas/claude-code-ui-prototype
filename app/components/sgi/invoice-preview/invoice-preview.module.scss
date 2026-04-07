@@ -1,0 +1,159 @@
+.receipt {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  font-family: var(--sgi-font-primary);
+}
+
+/* ---- Pharmacy header ---- */
+.receiptHeader {
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--sgi-color-border);
+  margin-bottom: 12px;
+}
+
+.pharmacyName {
+  font-size: 14px;
+  font-weight: var(--sgi-font-weight-bold);
+  color: var(--sgi-color-text);
+  margin: 0 0 2px;
+}
+
+.pharmacyMeta {
+  font-size: 10px;
+  color: var(--sgi-color-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ---- Invoice metadata ---- */
+.invoiceMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.metaLabel {
+  font-size: 11px;
+  color: var(--sgi-color-muted);
+  flex-shrink: 0;
+}
+
+.metaValue {
+  font-size: 12px;
+  font-weight: var(--sgi-font-weight-medium);
+  color: var(--sgi-color-text);
+  text-align: right;
+}
+
+.metaValueMono {
+  font-family: var(--sgi-font-mono);
+  font-size: 12px;
+  font-weight: var(--sgi-font-weight-bold);
+  color: var(--sgi-color-text);
+  text-align: right;
+}
+
+/* ---- Items list ---- */
+.itemsList {
+  border-top: 1px dashed var(--sgi-color-border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.itemRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.itemLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.itemName {
+  font-size: 13px;
+  font-weight: var(--sgi-font-weight-medium);
+  color: var(--sgi-color-text);
+  line-height: 1.3;
+}
+
+.itemQty {
+  font-size: 11px;
+  color: var(--sgi-color-muted);
+}
+
+.itemTotal {
+  font-family: var(--sgi-font-mono);
+  font-size: 13px;
+  font-weight: var(--sgi-font-weight-semibold);
+  color: var(--sgi-color-text);
+  white-space: nowrap;
+}
+
+/* ---- Subtotal ---- */
+.subtotalRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-top: 1px dashed var(--sgi-color-border);
+}
+
+.subtotalLabel {
+  font-size: 11px;
+  color: var(--sgi-color-muted);
+}
+
+.subtotalValue {
+  font-family: var(--sgi-font-mono);
+  font-size: 12px;
+  font-weight: var(--sgi-font-weight-medium);
+  color: var(--sgi-color-text);
+}
+
+/* ---- Total ---- */
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed var(--sgi-color-border);
+  padding-top: 10px;
+  margin-top: 4px;
+}
+
+.totalLabel {
+  font-size: 12px;
+  font-weight: var(--sgi-font-weight-bold);
+  color: var(--sgi-color-text);
+  letter-spacing: 0.04em;
+}
+
+.totalValue {
+  font-family: var(--sgi-font-mono);
+  font-size: 14px;
+  font-weight: var(--sgi-font-weight-bold);
+  color: var(--sgi-color-primary);
+}
+
+/* ---- Footer buttons ---- */
+.footerButtons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}

@@ -1,0 +1,89 @@
+.quantityControl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sgi-color-card);
+  border: 1px solid var(--sgi-color-border);
+  border-radius: 6px;
+  color: var(--sgi-color-text);
+  cursor: pointer;
+  padding: 8px; /* extends hit area toward 44px */
+  box-sizing: content-box;
+  transition: background var(--sgi-duration-fast, 150ms) ease;
+
+  &:hover:not(:disabled) {
+    background: var(--sgi-color-surface);
+    border-color: var(--sgi-color-primary);
+    color: var(--sgi-color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 1px;
+  }
+}
+
+.btnDisabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.input {
+  width: 44px;
+  height: 28px;
+  border: 1.5px solid var(--sgi-color-border);
+  border-radius: 6px;
+  background: var(--sgi-color-card);
+  text-align: center;
+  font-family: var(--sgi-font-mono);
+  font-size: 14px;
+  font-weight: var(--sgi-font-weight-bold);
+  color: var(--sgi-color-text);
+  outline: none;
+
+  /* hide number input spin buttons */
+  appearance: textfield;
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  &:focus {
+    border-color: var(--sgi-color-primary);
+  }
+}
+
+.inputError {
+  border-color: var(--sgi-color-danger);
+
+  &:focus {
+    border-color: var(--sgi-color-danger);
+  }
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: var(--sgi-font-weight-medium);
+  color: var(--sgi-color-danger);
+}

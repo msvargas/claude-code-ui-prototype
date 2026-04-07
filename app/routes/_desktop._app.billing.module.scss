@@ -1,0 +1,24 @@
+.billingLayout {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+
+.historyPanel {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.historySearch {
+  width: 180px;
+}
+
+.invoicePanel {
+  flex: 0 0 320px;
+  border-left: 1px solid var(--sgi-color-border);
+  background: var(--sgi-color-card);
+  overflow-y: auto;
+  padding: 16px;
+}
