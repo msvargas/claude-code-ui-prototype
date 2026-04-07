@@ -215,9 +215,20 @@ The compiler enforces the [Rules of React](https://react.dev/reference/rules). I
 
 **Verification:** After `npm run build`, the output includes a `compiler-runtime-*.js` chunk and `memo_cache_sentinel` artifacts in component bundles. In dev, React DevTools shows **Memo** badges on compiled components.
 
+## Design System
+
+The project uses the [Stitch DESIGN.md](https://stitch.withgoogle.com/docs/design-md/overview) standard — a machine-readable design spec that AI agents read to generate consistent UI.
+
+See **[docs/stitch-design-md.md](docs/stitch-design-md.md)** for:
+- The 9 canonical sections of the format
+- 58 ready-made examples from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (Apple, Linear, Vercel, Raycast, and more)
+- How to pick, adapt, and sync a `DESIGN.md` to this project's SCSS + OKLCH stack
+- Token naming convention (`--proto-*` prefix)
+
 ## Design Tokens
 
-All in `app/styles/tokens.css`. Components reference tokens — **never hardcode values**.
+All in `app/styles/tokens.css`. Components reference tokens — **never hardcode values**.  
+Token prefix convention: `--proto-*` (e.g. `--proto-color-bg`, `--proto-text-sm`).
 
 ## Dark / Light Mode
 
