@@ -1,0 +1,223 @@
+export interface Product {
+  readonly id: string;
+  readonly name: string;
+  readonly presentacion: string;
+  readonly precioCosto: number;
+  readonly precioVenta: number;
+  readonly stock: number;
+  readonly stockMinimo: number;
+  readonly vencimiento: string;
+  readonly laboratorio: string;
+  readonly codigoBarras: string;
+  readonly margen: number;
+}
+
+export function formatCOP(value: number): string {
+  return `$${value.toLocaleString('es-CO').replace(/,/g, '.')}`;
+}
+
+export function getLowStockProducts(products: readonly Product[]): readonly Product[] {
+  return products.filter((p) => p.stock <= p.stockMinimo);
+}
+
+export function getTotalInventoryValue(products: readonly Product[]): number {
+  return products.reduce((acc, p) => acc + p.precioVenta * p.stock, 0);
+}
+
+export const PRODUCTS: readonly Product[] = [
+  {
+    id: 'prod-001',
+    name: 'Acetaminofen 500mg',
+    presentacion: 'Caja x 100 tabletas',
+    precioCosto: 4200,
+    precioVenta: 7200,
+    stock: 120,
+    stockMinimo: 20,
+    vencimiento: '2027-03-31',
+    laboratorio: 'Genfar',
+    codigoBarras: '7702048000014',
+    margen: 42,
+  },
+  {
+    id: 'prod-002',
+    name: 'Losartan 50mg',
+    presentacion: 'Caja x 30 tabletas',
+    precioCosto: 8500,
+    precioVenta: 14200,
+    stock: 2,
+    stockMinimo: 10,
+    vencimiento: '2026-11-30',
+    laboratorio: 'MK',
+    codigoBarras: '7702048010518',
+    margen: 40,
+  },
+  {
+    id: 'prod-003',
+    name: 'Omeprazol 20mg',
+    presentacion: 'Caja x 28 cápsulas',
+    precioCosto: 6800,
+    precioVenta: 11500,
+    stock: 5,
+    stockMinimo: 15,
+    vencimiento: '2026-06-30',
+    laboratorio: 'La Sante',
+    codigoBarras: '7702185020283',
+    margen: 41,
+  },
+  {
+    id: 'prod-004',
+    name: 'Ibuprofeno 400mg',
+    presentacion: 'Caja x 100 tabletas',
+    precioCosto: 5100,
+    precioVenta: 8600,
+    stock: 85,
+    stockMinimo: 25,
+    vencimiento: '2027-08-31',
+    laboratorio: 'Genfar',
+    codigoBarras: '7702048004005',
+    margen: 41,
+  },
+  {
+    id: 'prod-005',
+    name: 'Metformina 850mg',
+    presentacion: 'Caja x 30 tabletas',
+    precioCosto: 7200,
+    precioVenta: 12400,
+    stock: 3,
+    stockMinimo: 10,
+    vencimiento: '2027-01-31',
+    laboratorio: 'Tecnoquimicas',
+    codigoBarras: '7702057008500',
+    margen: 42,
+  },
+  {
+    id: 'prod-006',
+    name: 'Amoxicilina 500mg',
+    presentacion: 'Caja x 21 cápsulas',
+    precioCosto: 9400,
+    precioVenta: 16800,
+    stock: 0,
+    stockMinimo: 12,
+    vencimiento: '2026-09-30',
+    laboratorio: 'MK',
+    codigoBarras: '7702048021005',
+    margen: 44,
+  },
+  {
+    id: 'prod-007',
+    name: 'Loratadina 10mg',
+    presentacion: 'Caja x 20 tabletas',
+    precioCosto: 3800,
+    precioVenta: 6400,
+    stock: 60,
+    stockMinimo: 15,
+    vencimiento: '2027-05-31',
+    laboratorio: 'La Sante',
+    codigoBarras: '7702185010104',
+    margen: 41,
+  },
+  {
+    id: 'prod-008',
+    name: 'Enalapril 10mg',
+    presentacion: 'Caja x 30 tabletas',
+    precioCosto: 6600,
+    precioVenta: 11200,
+    stock: 45,
+    stockMinimo: 12,
+    vencimiento: '2027-02-28',
+    laboratorio: 'Genfar',
+    codigoBarras: '7702048011003',
+    margen: 41,
+  },
+  {
+    id: 'prod-009',
+    name: 'Diclofenaco 50mg',
+    presentacion: 'Caja x 100 tabletas',
+    precioCosto: 4900,
+    precioVenta: 8200,
+    stock: 72,
+    stockMinimo: 20,
+    vencimiento: '2027-07-31',
+    laboratorio: 'Tecnoquimicas',
+    codigoBarras: '7702057005004',
+    margen: 40,
+  },
+  {
+    id: 'prod-010',
+    name: 'Cetirizina 10mg',
+    presentacion: 'Caja x 10 tabletas',
+    precioCosto: 3200,
+    precioVenta: 5400,
+    stock: 38,
+    stockMinimo: 10,
+    vencimiento: '2027-04-30',
+    laboratorio: 'MK',
+    codigoBarras: '7702048010013',
+    margen: 41,
+  },
+  {
+    id: 'prod-011',
+    name: 'Ranitidina 150mg',
+    presentacion: 'Caja x 20 tabletas',
+    precioCosto: 5600,
+    precioVenta: 9500,
+    stock: 8,
+    stockMinimo: 12,
+    vencimiento: '2026-12-31',
+    laboratorio: 'La Sante',
+    codigoBarras: '7702185015002',
+    margen: 41,
+  },
+  {
+    id: 'prod-012',
+    name: 'Naproxeno 500mg',
+    presentacion: 'Caja x 50 tabletas',
+    precioCosto: 7800,
+    precioVenta: 13200,
+    stock: 55,
+    stockMinimo: 15,
+    vencimiento: '2027-06-30',
+    laboratorio: 'Genfar',
+    codigoBarras: '7702048050005',
+    margen: 41,
+  },
+  {
+    id: 'prod-013',
+    name: 'Azitromicina 500mg',
+    presentacion: 'Caja x 3 tabletas',
+    precioCosto: 12400,
+    precioVenta: 21500,
+    stock: 28,
+    stockMinimo: 8,
+    vencimiento: '2026-10-31',
+    laboratorio: 'Tecnoquimicas',
+    codigoBarras: '7702057050003',
+    margen: 42,
+  },
+  {
+    id: 'prod-014',
+    name: 'Hidroclorotiazida 25mg',
+    presentacion: 'Caja x 20 tabletas',
+    precioCosto: 3100,
+    precioVenta: 5200,
+    stock: 30,
+    stockMinimo: 10,
+    vencimiento: '2027-09-30',
+    laboratorio: 'MK',
+    codigoBarras: '7702048025002',
+    margen: 40,
+  },
+  {
+    id: 'prod-015',
+    name: 'Fluconazol 150mg',
+    presentacion: 'Caja x 1 cápsula',
+    precioCosto: 8200,
+    precioVenta: 14600,
+    stock: 18,
+    stockMinimo: 5,
+    vencimiento: '2027-03-31',
+    laboratorio: 'La Sante',
+    codigoBarras: '7702185015010',
+    margen: 44,
+  },
+] as const;
