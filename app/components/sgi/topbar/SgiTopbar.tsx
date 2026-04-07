@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import styles from './sgi-topbar.module.scss';
 
 interface SgiTopbarProps {
@@ -14,7 +15,11 @@ function formatDateEs(date: Date): string {
 }
 
 export function SgiTopbar({ title, subtitle }: SgiTopbarProps) {
-  const formattedDate = formatDateEs(new Date());
+  const [formattedDate, setFormattedDate] = useState('');
+
+  useEffect(() => {
+    setFormattedDate(formatDateEs(new Date()));
+  }, []);
 
   return (
     <header className={styles.topbar}>
@@ -36,9 +41,11 @@ export function SgiTopbar({ title, subtitle }: SgiTopbarProps) {
           </svg>
           Sincronizado
         </span>
-        <time className={styles.dateText} dateTime={new Date().toISOString().split('T')[0]}>
-          {formattedDate}
-        </time>
+        {formattedDate && (
+          <time className={styles.dateText} dateTime={new Date().toISOString().split('T')[0]}>
+            {formattedDate}
+          </time>
+        )}
       </div>
     </header>
   );
