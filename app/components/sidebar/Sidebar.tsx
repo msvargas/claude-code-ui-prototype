@@ -15,6 +15,10 @@ import {
   LuCalendarDays,
   LuPalette,
   LuRuler,
+  LuLayoutGrid,
+  LuPackage,
+  LuFileText,
+  LuTable,
 } from "react-icons/lu";
 import styles from "./sidebar.module.scss";
 
@@ -50,6 +54,15 @@ const sections: Section[] = [
       { name: "Focus View", icon: <LuFocus />, path: "/ui-ux/components/focus-view" },
       { name: "Capture", icon: <LuCamera />, path: "/ui-ux/components/capture" },
       { name: "Date Picker", icon: <LuCalendarDays />, path: "/ui-ux/components/date-picker" },
+    ],
+  },
+  {
+    title: "LaCaja AI",
+    items: [
+      { name: "SGI Dashboard", icon: <LuLayoutGrid />, path: "/ui-ux/components/sgi-dashboard" },
+      { name: "SGI Inventory", icon: <LuPackage />, path: "/ui-ux/components/sgi-inventory" },
+      { name: "SGI Billing", icon: <LuFileText />, path: "/ui-ux/components/sgi-billing" },
+      { name: "SGI Data Table", icon: <LuTable />, path: "/ui-ux/components/sgi-data-table" },
     ],
   },
   {
