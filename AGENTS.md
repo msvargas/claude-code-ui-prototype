@@ -1,5 +1,7 @@
 # LaCaja AI — Interactive Prototype
 
+> **Platform target: Desktop-first.** This is primarily a desktop application. All UX decisions, navigation patterns, layout densities, and interaction models should prioritize desktop usage. Mobile responsiveness is secondary.
+
 Interactive prototyping environment with macOS-native aesthetics. The SGI Farma Anita prototype renders inside a simulated macOS desktop window with its own sidebar, topbar, and navigation.
 
 ## Quick Start
