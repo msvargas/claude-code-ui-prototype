@@ -1,7 +1,14 @@
-.fab {
-  position: absolute;
+.fabAnchor {
+  position: sticky;
   bottom: 20px;
-  right: 20px;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.fab {
+  position: relative;
+  margin-right: 4px;
   width: 44px;
   height: 44px;
   border-radius: var(--sgi-radius-full);
@@ -13,6 +20,7 @@
   color: var(--sgi-primitive-white);
   text-decoration: none;
   z-index: 10;
+  pointer-events: all;
   transition: filter var(--sgi-duration-fast) ease;
 
   &:hover {

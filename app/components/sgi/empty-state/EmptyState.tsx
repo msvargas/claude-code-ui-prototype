@@ -14,20 +14,22 @@ interface EmptyStateProps {
 
 export function EmptyState({ icon, title, description, ctaLabel, ctaPath }: EmptyStateProps) {
   return (
-    <div className={styles.emptyState}>
-      <div className={styles.iconWrapper} aria-hidden="true">
-        {icon}
+    <div className={styles.wrapper}>
+      <div className={styles.emptyState}>
+        <div className={styles.iconWrapper} aria-hidden="true">
+          {icon}
+        </div>
+        <h3 className={styles.title}>{title}</h3>
+        <p className={styles.description}>{description}</p>
+        {ctaLabel && ctaPath && (
+          <Link to={ctaPath} className={styles.ctaLink}>
+            <Button variant="secondary" ariaLabel={ctaLabel}>
+              <span>{ctaLabel}</span>
+              <LuArrowRight aria-hidden="true" />
+            </Button>
+          </Link>
+        )}
       </div>
-      <h3 className={styles.title}>{title}</h3>
-      <p className={styles.description}>{description}</p>
-      {ctaLabel && ctaPath && (
-        <Link to={ctaPath} className={styles.ctaLink}>
-          <Button variant="secondary" ariaLabel={ctaLabel}>
-            <span>{ctaLabel}</span>
-            <LuArrowRight aria-hidden="true" />
-          </Button>
-        </Link>
-      )}
     </div>
   );
 }

@@ -1,3 +1,12 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 100%;
+  width: 100%;
+}
+
 .emptyState {
   display: flex;
   flex-direction: column;

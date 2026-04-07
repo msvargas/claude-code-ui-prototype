@@ -2,6 +2,8 @@
   display: flex;
   height: 100%;
   overflow: hidden;
+  container-type: inline-size;
+  container-name: sgi-shell;
 }
 
 .main {
@@ -17,4 +19,8 @@
   flex: 1;
   overflow-y: auto;
   padding: var(--sgi-space-2xl);
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  container-name: sgi-content;
 }

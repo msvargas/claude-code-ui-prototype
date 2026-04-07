@@ -142,14 +142,14 @@ export default function DashboardPage() {
           <CardHeader title="Metodos de Pago" />
           <div className={styles.donutContainer}>
             <div className={styles.donutChartWrap}>
-              <ResponsiveContainer width="100%" height={120}>
+              <ResponsiveContainer width="100%" height={130}>
                 <PieChart>
                   <Pie
                     data={PAYMENT_BREAKDOWN as unknown as Record<string, unknown>[]}
                     cx="50%"
                     cy="50%"
-                    innerRadius={32}
-                    outerRadius={48}
+                    innerRadius={38}
+                    outerRadius={54}
                     paddingAngle={2}
                     dataKey="value"
                     strokeWidth={0}

@@ -1,11 +1,10 @@
 import { Outlet } from "react-router";
 import { MacMenuBar } from "~/components/mac-menu-bar/MacMenuBar";
 import { MacWindow } from "~/components/mac-window/MacWindow";
-import { SwatchBar } from "~/components/swatch-bar/SwatchBar";
 import { SgiAuthProvider } from "~/context/sgi-auth-context";
 import styles from "./desktop.module.scss";
 
-const APP_NAME = "UI Prototype";
+const APP_NAME = "LaCaja AI";
 
 export default function MacDesktopLayout() {
   return (
@@ -18,7 +17,6 @@ export default function MacDesktopLayout() {
           </SgiAuthProvider>
         </MacWindow>
       </main>
-      <SwatchBar />
     </>
   );
 }
