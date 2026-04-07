@@ -24,6 +24,9 @@ An interactive prototyping environment for Claude Code with macOS-native aesthet
 
 ## Getting Started
 
+> **First time?** See [INSTRUCTIONS.md](INSTRUCTIONS.md) for project configuration,
+> design system setup (`DESIGN.md`), token conventions (`--proto-*`), and the component workflow.
+
 ```bash
 npm install
 npm run dev
