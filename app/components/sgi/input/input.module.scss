@@ -1,0 +1,101 @@
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inputLabel {
+  display: block;
+  font-size: var(--sgi-text-sm);
+  font-weight: var(--sgi-font-weight-medium);
+  color: var(--sgi-color-text);
+  line-height: 1.2;
+}
+
+.input {
+  height: 44px;
+  width: 100%;
+  background: var(--sgi-input-bg);
+  border: 1.5px solid var(--sgi-input-border);
+  border-radius: var(--sgi-input-radius);
+  padding: 12px 14px;
+  font-family: var(--sgi-font-primary);
+  font-size: var(--sgi-text-sm);
+  font-weight: var(--sgi-font-weight-regular);
+  color: var(--sgi-input-text);
+  outline: none;
+  transition:
+    border-color var(--sgi-duration-fast) ease,
+    background var(--sgi-duration-fast) ease;
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: var(--sgi-input-placeholder);
+    opacity: 0.5;
+  }
+
+  &:focus {
+    border-color: var(--sgi-input-border-focus);
+    background: var(--sgi-color-card);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Search input */
+.searchWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--sgi-color-muted);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.searchInput {
+  height: 44px;
+  width: 100%;
+  background: var(--sgi-input-bg);
+  border: 1.5px solid var(--sgi-input-border);
+  border-radius: var(--sgi-input-radius);
+  padding: 12px 14px 12px 38px;
+  font-family: var(--sgi-font-primary);
+  font-size: var(--sgi-text-sm);
+  font-weight: var(--sgi-font-weight-regular);
+  color: var(--sgi-input-text);
+  outline: none;
+  transition:
+    border-color var(--sgi-duration-fast) ease,
+    background var(--sgi-duration-fast) ease;
+  box-sizing: border-box;
+
+  /* Remove default search cancel button */
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  &::placeholder {
+    color: var(--sgi-input-placeholder);
+    opacity: 0.5;
+  }
+
+  &:focus {
+    border-color: var(--sgi-input-border-focus);
+    background: var(--sgi-color-card);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+  }
+}

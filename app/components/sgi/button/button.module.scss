@@ -1,0 +1,98 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sgi-space-sm);
+  border: none;
+  cursor: pointer;
+  font-family: var(--sgi-font-primary);
+  font-weight: var(--sgi-font-weight-semibold);
+  text-decoration: none;
+  transition:
+    filter var(--sgi-duration-fast) ease,
+    background var(--sgi-duration-fast) ease,
+    border-color var(--sgi-duration-fast) ease,
+    color var(--sgi-duration-fast) ease,
+    opacity var(--sgi-duration-fast) ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.buttonPrimary {
+  background: var(--sgi-button-primary-bg);
+  color: var(--sgi-button-primary-text);
+  box-shadow: var(--sgi-button-primary-shadow);
+  border-radius: var(--sgi-button-primary-radius);
+  min-height: 44px;
+  font-size: 15px;
+  padding: 10px 18px;
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+
+  &:active:not(:disabled) {
+    filter: brightness(0.96);
+  }
+}
+
+.buttonSecondary {
+  background: transparent;
+  border: 1.5px solid var(--sgi-color-border);
+  color: var(--sgi-color-muted);
+  border-radius: var(--sgi-button-primary-radius);
+  min-height: 44px;
+  font-size: 15px;
+  padding: 10px 18px;
+
+  &:hover:not(:disabled) {
+    border-color: var(--sgi-color-primary);
+    color: var(--sgi-color-primary);
+  }
+}
+
+.buttonDanger {
+  background: var(--sgi-color-danger);
+  color: var(--sgi-primitive-white);
+  border-radius: var(--sgi-button-primary-radius);
+  min-height: 44px;
+  font-size: 15px;
+  padding: 10px 18px;
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+
+  &:active:not(:disabled) {
+    filter: brightness(0.94);
+  }
+}
+
+
+/* Icon button: 30x30 visual but 44x44 hit target via padding */
+.buttonIcon {
+  background: transparent;
+  border: 1px solid var(--sgi-color-border);
+  border-radius: var(--sgi-radius-sm);
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  box-sizing: content-box; /* 30px + 7px*2 = 44px effective touch target */
+  color: var(--sgi-color-muted);
+  flex-shrink: 0;
+
+  &:hover:not(:disabled) {
+    border-color: var(--sgi-color-primary);
+    color: var(--sgi-color-primary);
+    background: var(--sgi-color-info-bg);
+  }
+}

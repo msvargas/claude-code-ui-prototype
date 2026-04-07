@@ -1,0 +1,48 @@
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 320px;
+  padding: 40px;
+  text-align: center;
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: var(--sgi-color-info-bg);
+  border-radius: 12px;
+  margin-bottom: var(--sgi-space-lg);
+  flex-shrink: 0;
+
+  /* Icon inside — 28px, primary at 60% opacity */
+  svg {
+    width: 28px;
+    height: 28px;
+    color: var(--sgi-color-primary);
+    opacity: 0.6;
+  }
+}
+
+.title {
+  font-size: var(--sgi-text-base);
+  font-weight: var(--sgi-font-weight-bold);
+  color: var(--sgi-color-text);
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+.description {
+  font-size: var(--sgi-text-sm);
+  color: var(--sgi-color-muted);
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+
+.ctaLink {
+  text-decoration: none;
+  display: inline-flex;
+}
