@@ -1,0 +1,119 @@
+/* ==========================================================================
+   LaCaja AI — SGI Design Tokens
+   Scoped under [data-sgi] to coexist with prototype shell OKLCH tokens.
+   Source of truth: DESIGN.md + .kb/design/tokens.md
+   ========================================================================== */
+
+[data-sgi] {
+  /* ---- Font families ---- */
+  --sgi-font-primary: 'IBM Plex Sans', system-ui, sans-serif;
+  --sgi-font-mono: 'IBM Plex Mono', monospace;
+
+  /* ---- Font weights ---- */
+  --sgi-font-weight-regular: 400;
+  --sgi-font-weight-medium: 500;
+  --sgi-font-weight-semibold: 600;
+  --sgi-font-weight-bold: 700;
+
+  /* ---- Font sizes ---- */
+  --sgi-text-xs: 12px;
+  --sgi-text-sm: 14px;
+  --sgi-text-base: 16px;
+  --sgi-text-lg: 18px;
+  --sgi-text-xl: 20px;
+  --sgi-text-2xl: 24px;
+  --sgi-text-3xl: 30px;
+  --sgi-text-4xl: 36px;
+
+  /* ---- Primitive colors ---- */
+  --sgi-primitive-purple-950: #0E0D20;
+  --sgi-primitive-purple-900: #1C1A3E;
+  --sgi-primitive-purple-800: #2E2C58;
+  --sgi-primitive-purple-500: #4845A8;
+  --sgi-primitive-purple-300: #B0AEE0;
+  --sgi-primitive-purple-50: #F4F4FA;
+  --sgi-primitive-white: #FFFFFF;
+  --sgi-primitive-gray-200: #DDDDF0;
+  --sgi-primitive-gray-500: #6B6B90;
+  --sgi-primitive-gray-800: #E8E7F8;
+  --sgi-primitive-green-700: #15803D;
+  --sgi-primitive-amber-700: #B45309;
+  --sgi-primitive-red-700: #B91C1C;
+
+  /* ---- Semantic colors — Light mode (default) ---- */
+  --sgi-color-surface: var(--sgi-primitive-purple-50);
+  --sgi-color-card: var(--sgi-primitive-white);
+  --sgi-color-border: var(--sgi-primitive-gray-200);
+  --sgi-color-text: var(--sgi-primitive-purple-900);
+  --sgi-color-muted: var(--sgi-primitive-gray-500);
+  --sgi-color-primary-900: var(--sgi-primitive-purple-900);
+  --sgi-color-primary: var(--sgi-primitive-purple-500);
+  --sgi-color-primary-300: var(--sgi-primitive-purple-300);
+  --sgi-color-success: var(--sgi-primitive-green-700);
+  --sgi-color-warning: var(--sgi-primitive-amber-700);
+  --sgi-color-danger: var(--sgi-primitive-red-700);
+
+  /* ---- Status backgrounds ---- */
+  --sgi-color-success-bg: #DCFCE7;
+  --sgi-color-warning-bg: #FEF3C7;
+  --sgi-color-danger-bg: #FEE2E2;
+  --sgi-color-info-bg: rgba(72, 69, 168, 0.12);
+
+  /* ---- Component tokens: Button ---- */
+  --sgi-button-primary-bg: var(--sgi-color-primary);
+  --sgi-button-primary-bg-hover: var(--sgi-primitive-purple-900);
+  --sgi-button-primary-text: var(--sgi-primitive-white);
+  --sgi-button-primary-shadow: 0 2px 8px rgba(72, 69, 168, 0.25);
+  --sgi-button-primary-radius: 8px;
+
+  /* ---- Component tokens: Input ---- */
+  --sgi-input-bg: var(--sgi-color-surface);
+  --sgi-input-border: var(--sgi-color-border);
+  --sgi-input-border-focus: var(--sgi-color-primary);
+  --sgi-input-text: var(--sgi-color-text);
+  --sgi-input-placeholder: var(--sgi-color-muted);
+  --sgi-input-radius: 8px;
+
+  /* ---- Component tokens: Nav ---- */
+  --sgi-nav-bg: var(--sgi-primitive-purple-900);
+  --sgi-nav-text: var(--sgi-primitive-gray-800);
+  --sgi-nav-item-active-bg: rgba(72, 69, 168, 0.2);
+  --sgi-nav-item-active-border: var(--sgi-color-primary);
+  --sgi-nav-item-hover-bg: rgba(255, 255, 255, 0.05);
+
+  /* ---- Spacing ---- */
+  --sgi-space-xs: 4px;
+  --sgi-space-sm: 8px;
+  --sgi-space-md: 12px;
+  --sgi-space-lg: 16px;
+  --sgi-space-xl: 20px;
+  --sgi-space-2xl: 24px;
+  --sgi-space-3xl: 32px;
+
+  /* ---- Radii ---- */
+  --sgi-radius-sm: 6px;
+  --sgi-radius-md: 8px;
+  --sgi-radius-lg: 12px;
+  --sgi-radius-full: 9999px;
+
+  /* ---- Motion ---- */
+  --sgi-duration-fast: 150ms;
+  --sgi-duration-normal: 300ms;
+  --sgi-duration-exit: 200ms;
+
+  /* ---- Sidebar dimensions ---- */
+  --sgi-sidebar-width: 220px;
+  --sgi-topbar-height: 56px;
+
+  /* ---- Apply font to all children ---- */
+  font-family: var(--sgi-font-primary);
+  color: var(--sgi-color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sgi] {
+    --sgi-duration-fast: 0ms;
+    --sgi-duration-normal: 0ms;
+    --sgi-duration-exit: 0ms;
+  }
+}
