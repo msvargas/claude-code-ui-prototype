@@ -10,12 +10,12 @@
   flex-shrink: 0;
 }
 
-// ---- Left: title + subtitle ----
+// ---- Left: title + subtitle + action button ----
 
 .left {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  gap: var(--sgi-space-lg);
   min-width: 0;
 }
 

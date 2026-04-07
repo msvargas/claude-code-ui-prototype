@@ -58,14 +58,14 @@ export function SgiTopbar({ title, subtitle }: SgiTopbarProps) {
       <div className={styles.left}>
         <h1 className={styles.title}>{title}</h1>
         {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-      </div>
-      <div className={styles.right}>
-        {/* Nueva Factura CTA */}
+
+        {/* Nueva Factura CTA — left side, like v0's "New Chat" */}
         <Link to="/billing" className={styles.newInvoiceButton} aria-label="Nueva Factura">
           <LuPlus size={14} strokeWidth={2.5} aria-hidden="true" />
           <span>Nueva Factura</span>
         </Link>
-
+      </div>
+      <div className={styles.right}>
         {/* Theme toggle */}
         <ThemeToggle />
 
