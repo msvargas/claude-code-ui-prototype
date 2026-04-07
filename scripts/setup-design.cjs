@@ -26,7 +26,32 @@ const REPO_BASE = 'https://raw.githubusercontent.com/VoltAgent/awesome-design-md
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
+// Non-TTY fix: readline buffers all piped stdin on the first read and loses it
+// for subsequent rl.question() calls. Pre-read the full stdin when not a TTY.
+let _pipeAnswers = null;
+let _pipeIndex = 0;
+
+function readAllStdin() {
+  if (process.stdin.isTTY) return Promise.resolve();
+  return new Promise((resolve) => {
+    let data = '';
+    process.stdin.setEncoding('utf8');
+    process.stdin.on('data', (chunk) => { data += chunk; });
+    process.stdin.on('end', () => {
+      _pipeAnswers = data.split('\n').map((l) => l.trim());
+      resolve();
+    });
+    process.stdin.resume();
+  });
+}
+
 function ask(rl, question) {
+  if (_pipeAnswers !== null) {
+    const answer = _pipeAnswers[_pipeIndex] ?? '';
+    _pipeIndex++;
+    process.stdout.write(question + answer + '\n');
+    return Promise.resolve(answer);
+  }
   return new Promise((resolve) => rl.question(question, resolve));
 }
 
@@ -226,6 +251,7 @@ function applyPrefixToDesignMd(prefix) {
 // ─── Main ──────────────────────────────────────────────────────────────────────
 
 async function main() {
+  await readAllStdin(); // Pre-read stdin for non-interactive (pipe/heredoc) mode
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 
   console.log('\n╔═══════════════════════════════════════════╗');

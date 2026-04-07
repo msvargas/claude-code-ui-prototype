@@ -13,7 +13,7 @@
     "test": "playwright test",
     "test:update": "playwright test --update-snapshots",
     "validate": "npm run typecheck && npm run lint",
-    "setup:design": "node scripts/setup-design.js",
+    "setup:design": "node scripts/setup-design.cjs",
     "postinstall": "lefthook install"
   },
   "dependencies": {
