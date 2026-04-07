@@ -1,0 +1,200 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sgi-space-md);
+  position: relative;
+  padding-bottom: 80px; /* space for FAB */
+}
+
+/* ---- Row 1: KPI grid ---- */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+/* ---- Row 2: Charts ---- */
+.chartRow {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 12px;
+}
+
+/* ---- Row 3: Tables ---- */
+.tableRow {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 12px;
+}
+
+/* ---- Chart containers ---- */
+.chartContainer {
+  padding: var(--sgi-space-lg);
+}
+
+.donutContainer {
+  padding: var(--sgi-space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.donutChartWrap {
+  position: relative;
+  width: 100%;
+}
+
+.donutCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.donutTotal {
+  font-family: var(--sgi-font-mono);
+  font-size: 11px;
+  font-weight: var(--sgi-font-weight-bold);
+  color: var(--sgi-color-text);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.donutLabel {
+  font-size: 9px;
+  color: var(--sgi-color-muted);
+  line-height: 1.2;
+}
+
+.donutLegend {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.legendItem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  gap: 6px;
+}
+
+.legendDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.legendName {
+  font-size: 11px;
+  color: var(--sgi-color-text);
+  flex: 1;
+}
+
+.legendValue {
+  font-size: 11px;
+  font-family: var(--sgi-font-mono);
+  font-weight: var(--sgi-font-weight-semibold);
+  color: var(--sgi-color-text);
+}
+
+/* ---- Hero sub-metrics ---- */
+.heroSubMetrics {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--sgi-color-muted);
+
+  strong {
+    color: var(--sgi-color-text);
+    font-family: var(--sgi-font-mono);
+    font-weight: var(--sgi-font-weight-bold);
+  }
+}
+
+/* ---- Subtitle variant: facturas hoy ---- */
+.facturaHoySubtitle {
+  color: var(--sgi-color-success);
+  font-weight: var(--sgi-font-weight-medium);
+}
+
+/* ---- Tables ---- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    font-size: 10px;
+    font-weight: var(--sgi-font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--sgi-color-muted);
+    background: var(--sgi-color-surface);
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  td {
+    font-size: 12px;
+    padding: 8px 12px;
+    color: var(--sgi-color-text);
+    border-top: 1px solid var(--sgi-color-border);
+  }
+
+  tr:hover td {
+    background: var(--sgi-color-surface);
+  }
+}
+
+.alignRight {
+  text-align: right;
+}
+
+.mono {
+  font-family: var(--sgi-font-mono);
+  font-size: 12px;
+  font-weight: var(--sgi-font-weight-bold);
+}
+
+.monoPrice {
+  font-family: var(--sgi-font-mono);
+  font-size: 12px;
+  font-weight: var(--sgi-font-weight-bold);
+}
+
+.muted {
+  color: var(--sgi-color-muted);
+  font-size: 12px;
+}
+
+.lowStockRow td {
+  background: rgb(185 28 28 / 4%);
+}
+
+/* ---- "Ver todas" action link ---- */
+.viewAllLink {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--sgi-color-primary);
+  text-decoration: none;
+  font-weight: var(--sgi-font-weight-medium);
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}

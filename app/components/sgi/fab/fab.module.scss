@@ -1,0 +1,58 @@
+.fab {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--sgi-radius-full);
+  background: var(--sgi-color-primary);
+  box-shadow: var(--sgi-button-primary-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-decoration: none;
+  z-index: 10;
+  transition: filter var(--sgi-duration-fast) ease;
+
+  &:hover {
+    filter: brightness(1.07);
+
+    .tooltip {
+      opacity: 1;
+      transform: translateX(-8px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.tooltip {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(0);
+  background: var(--sgi-color-text);
+  color: #fff;
+  font-size: 12px;
+  font-family: var(--sgi-font-primary);
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--sgi-duration-fast) ease,
+    transform var(--sgi-duration-fast) ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
