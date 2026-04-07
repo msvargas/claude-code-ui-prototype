@@ -12,6 +12,7 @@ import {
 } from 'react-icons/lu';
 import { useSgiAuth } from '~/context/sgi-auth-context';
 import { getLowStockProducts, PRODUCTS } from '~/data/products';
+import logoSrc from '~/assets/logo-lacaja-ai.png';
 import styles from './sgi-sidebar.module.scss';
 
 interface NavItem {
@@ -68,13 +69,8 @@ export function SgiSidebar() {
       {/* Logo area */}
       <div className={styles.logoArea}>
         <div className={styles.logoRow}>
-          <div className={styles.logoMark} aria-hidden="true">
-            C
-          </div>
-          <div className={styles.logoText}>
-            <span className={styles.logoName}>Farma Anita</span>
-            <span className={styles.logoTag}>LaCaja AI</span>
-          </div>
+          <img src={logoSrc} alt="LaCaja AI" className={styles.logoImage} />
+          <span className={styles.logoName}>LaCaja AI</span>
         </div>
       </div>
 
@@ -124,8 +120,9 @@ export function SgiSidebar() {
         })}
       </div>
 
-      {/* Logout */}
+      {/* Footer: tenant + logout */}
       <div className={styles.logoutArea}>
+        <span className={styles.tenantName}>Farma Anita</span>
         <button
           type="button"
           className={styles.logoutButton}
