@@ -8,7 +8,6 @@ import {
   LuDollarSign,
   LuActivity,
   LuChartPie,
-  LuLogOut,
 } from 'react-icons/lu';
 import { useSgiAuth } from '~/context/sgi-auth-context';
 import { getLowStockProducts, PRODUCTS } from '~/data/products';
@@ -56,13 +55,8 @@ const NAV_SECTIONS: readonly NavSection[] = [
 
 const lowStockCount = getLowStockProducts(PRODUCTS).length;
 
-const ROLE_LABELS: Record<'admin' | 'member', string> = {
-  admin: 'Administrador',
-  member: 'Auxiliar',
-};
-
 export function SgiSidebar() {
-  const { role, userName, userInitials, logout } = useSgiAuth();
+  const { role } = useSgiAuth();
 
   return (
     <nav className={styles.sidebar} aria-label="Navegacion principal">
@@ -71,17 +65,6 @@ export function SgiSidebar() {
         <div className={styles.logoRow}>
           <img src={logoSrc} alt="LaCaja AI" className={styles.logoImage} />
           <span className={styles.logoName}>LaCaja AI</span>
-        </div>
-      </div>
-
-      {/* User badge */}
-      <div className={styles.userBadge}>
-        <div className={styles.userAvatar} aria-hidden="true">
-          {userInitials || 'DA'}
-        </div>
-        <div className={styles.userInfo}>
-          <span className={styles.userName}>{userName || 'Dona Anita'}</span>
-          <span className={styles.userRole}>{ROLE_LABELS[role]}</span>
         </div>
       </div>
 
@@ -120,18 +103,9 @@ export function SgiSidebar() {
         })}
       </div>
 
-      {/* Footer: tenant + logout */}
+      {/* Footer: tenant label only */}
       <div className={styles.logoutArea}>
         <span className={styles.tenantName}>Farma Anita</span>
-        <button
-          type="button"
-          className={styles.logoutButton}
-          onClick={logout}
-          aria-label="Cerrar sesion"
-        >
-          <LuLogOut size={12} strokeWidth={2} aria-hidden="true" />
-          <span>Cerrar sesion</span>
-        </button>
       </div>
     </nav>
   );

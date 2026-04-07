@@ -37,6 +37,14 @@
   font-family: var(--sgi-font-mono);
   margin-bottom: var(--sgi-space-sm);
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.logoImage {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  object-fit: cover;
 }
 
 .logoName {
@@ -188,8 +196,8 @@
 
 .passwordToggle {
   position: absolute;
-  right: 12px;
-  top: 50%;
+  right: 4px;
+  top: 42px;
   transform: translateY(-50%);
   background: none;
   border: none;
@@ -199,18 +207,30 @@
   align-items: center;
   justify-content: center;
   padding: var(--sgi-space-xs);
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 36px;
+  min-height: 36px;
   border-radius: var(--sgi-radius-sm);
   transition: color var(--sgi-duration-fast);
+  z-index: 1;
 
   &:hover {
     color: var(--sgi-color-text);
   }
 
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
+}
+
+
+/* ---- Password input with icon padding ---- */
+.passwordInput {
+  padding-right: 44px;
 }
 
 /* ---- Footer ---- */

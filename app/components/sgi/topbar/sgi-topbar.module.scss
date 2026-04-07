@@ -38,14 +38,49 @@
   margin: 0;
 }
 
-// ---- Right: sync badge + date ----
+// ---- Right: actions + user ----
 
 .right {
   display: flex;
   align-items: center;
-  gap: var(--sgi-space-md);
+  gap: var(--sgi-space-sm);
   flex-shrink: 0;
 }
+
+// ---- Nueva Factura CTA button ----
+
+.newInvoiceButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 12px;
+  background: var(--sgi-color-primary);
+  color: var(--sgi-primitive-white);
+  font-size: 13px;
+  font-weight: var(--sgi-font-weight-semibold);
+  font-family: var(--sgi-font-primary);
+  border-radius: var(--sgi-radius-md);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter var(--sgi-duration-fast) ease;
+  box-shadow: var(--sgi-button-primary-shadow);
+
+  &:hover {
+    filter: brightness(1.07);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// ---- Sync badge ----
 
 .syncBadge {
   display: inline-flex;
@@ -70,4 +105,112 @@
   font-size: var(--sgi-text-xs);
   color: var(--sgi-color-muted);
   white-space: nowrap;
+}
+
+// ---- User avatar + dropdown ----
+
+.userMenuWrap {
+  position: relative;
+}
+
+.userAvatar {
+  width: 28px;
+  height: 28px;
+  background: var(--sgi-color-primary);
+  border-radius: var(--sgi-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sgi-primitive-white);
+  font-size: 10px;
+  font-weight: var(--sgi-font-weight-bold);
+  font-family: var(--sgi-font-primary);
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: filter var(--sgi-duration-fast) ease;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.userDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--sgi-color-card);
+  border: 1px solid var(--sgi-color-border);
+  border-radius: var(--sgi-radius-md);
+  padding: 8px;
+  min-width: 180px;
+  box-shadow: var(--sgi-button-primary-shadow);
+  z-index: 100;
+}
+
+.userDropdownHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 4px 8px;
+}
+
+.userDropdownName {
+  font-size: 14px;
+  font-weight: var(--sgi-font-weight-semibold);
+  color: var(--sgi-color-text);
+  line-height: 1.2;
+}
+
+.userDropdownRole {
+  font-size: 12px;
+  color: var(--sgi-color-muted);
+  line-height: 1.2;
+}
+
+.userDropdownDivider {
+  height: 1px;
+  background: var(--sgi-color-border);
+  margin: 0 -8px;
+}
+
+.userDropdownLogout {
+  display: flex;
+  align-items: center;
+  gap: var(--sgi-space-sm);
+  width: 100%;
+  padding: 8px 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: var(--sgi-font-primary);
+  color: var(--sgi-color-muted);
+  border-radius: var(--sgi-radius-sm);
+  transition: color var(--sgi-duration-fast) ease, background var(--sgi-duration-fast) ease;
+  text-align: left;
+
+  &:hover {
+    color: var(--sgi-color-danger);
+    background: var(--sgi-color-danger-bg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }

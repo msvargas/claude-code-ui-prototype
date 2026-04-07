@@ -1,5 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router';
+import { LuPlus, LuLogOut } from 'react-icons/lu';
 import { ThemeToggle } from '~/components/sgi/theme-toggle/ThemeToggle';
+import { useSgiAuth } from '~/context/sgi-auth-context';
 import styles from './sgi-topbar.module.scss';
 
 interface SgiTopbarProps {
@@ -15,12 +18,40 @@ function formatDateEs(date: Date): string {
   });
 }
 
+const ROLE_LABELS: Record<'admin' | 'member', string> = {
+  admin: 'Administrador',
+  member: 'Auxiliar',
+};
+
 export function SgiTopbar({ title, subtitle }: SgiTopbarProps) {
   const [formattedDate, setFormattedDate] = useState('');
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const { role, userName, userInitials, logout } = useSgiAuth();
 
   useEffect(() => {
     setFormattedDate(formatDateEs(new Date()));
   }, []);
+
+  useEffect(() => {
+    if (!userMenuOpen) return;
+
+    const handleClick = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setUserMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClick);
+    return () => document.removeEventListener('mousedown', handleClick);
+  }, [userMenuOpen]);
+
+  const toggleMenu = () => setUserMenuOpen((prev) => !prev);
+
+  const handleLogout = () => {
+    setUserMenuOpen(false);
+    logout();
+  };
 
   return (
     <header className={styles.topbar}>
@@ -29,7 +60,16 @@ export function SgiTopbar({ title, subtitle }: SgiTopbarProps) {
         {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
       </div>
       <div className={styles.right}>
+        {/* Nueva Factura CTA */}
+        <Link to="/billing" className={styles.newInvoiceButton} aria-label="Nueva Factura">
+          <LuPlus size={14} strokeWidth={2.5} aria-hidden="true" />
+          <span>Nueva Factura</span>
+        </Link>
+
+        {/* Theme toggle */}
         <ThemeToggle />
+
+        {/* Sync badge + date (compact) */}
         <span className={styles.syncBadge} role="status" aria-label="Estado de sincronizacion: sincronizado">
           <svg
             className={styles.syncDot}
@@ -48,6 +88,39 @@ export function SgiTopbar({ title, subtitle }: SgiTopbarProps) {
             {formattedDate}
           </time>
         )}
+
+        {/* User avatar + dropdown */}
+        <div className={styles.userMenuWrap} ref={menuRef}>
+          <button
+            type="button"
+            className={styles.userAvatar}
+            onClick={toggleMenu}
+            aria-label={`Menu de usuario: ${userName}`}
+            aria-expanded={userMenuOpen}
+            aria-haspopup="menu"
+          >
+            {userInitials || 'U'}
+          </button>
+
+          {userMenuOpen && (
+            <div className={styles.userDropdown} role="menu">
+              <div className={styles.userDropdownHeader}>
+                <span className={styles.userDropdownName}>{userName}</span>
+                <span className={styles.userDropdownRole}>{ROLE_LABELS[role]}</span>
+              </div>
+              <div className={styles.userDropdownDivider} aria-hidden="true" />
+              <button
+                type="button"
+                className={styles.userDropdownLogout}
+                onClick={handleLogout}
+                role="menuitem"
+              >
+                <LuLogOut size={13} strokeWidth={2} aria-hidden="true" />
+                <span>Cerrar sesion</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

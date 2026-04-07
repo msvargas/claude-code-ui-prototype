@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import {
   LuMonitor,
   LuLayoutDashboard,
-  LuClipboardList,
   LuMenu,
   LuZap,
   LuBot,
@@ -44,7 +43,6 @@ const sections: Section[] = [
     title: "Components",
     items: [
       { name: "Dashboard", icon: <LuLayoutDashboard />, path: "/ui-ux/components/dashboard" },
-      { name: "Task Card", icon: <LuClipboardList />, path: "/ui-ux/components/task-card" },
       { name: "Main Menu", icon: <LuMenu />, path: "/ui-ux/components/main-menu" },
       { name: "UI Prototype Panel", icon: <LuZap />, path: "/ui-ux/components/ui-prototype-panel" },
       { name: "AI", icon: <LuBot />, path: "/ui-ux/components/ai" },
@@ -54,15 +52,16 @@ const sections: Section[] = [
       { name: "Focus View", icon: <LuFocus />, path: "/ui-ux/components/focus-view" },
       { name: "Capture", icon: <LuCamera />, path: "/ui-ux/components/capture" },
       { name: "Date Picker", icon: <LuCalendarDays />, path: "/ui-ux/components/date-picker" },
+      { name: "SGI Data Table", icon: <LuTable />, path: "/ui-ux/components/sgi-data-table" },
     ],
   },
   {
-    title: "LaCaja AI",
+    title: "LaCaja AI — SGI",
     items: [
-      { name: "SGI Dashboard", icon: <LuLayoutGrid />, path: "/ui-ux/components/sgi-dashboard" },
-      { name: "SGI Inventory", icon: <LuPackage />, path: "/ui-ux/components/sgi-inventory" },
-      { name: "SGI Billing", icon: <LuFileText />, path: "/ui-ux/components/sgi-billing" },
-      { name: "SGI Data Table", icon: <LuTable />, path: "/ui-ux/components/sgi-data-table" },
+      { name: "Full Prototype", icon: <LuMonitor />, path: "/" },
+      { name: "Dashboard", icon: <LuLayoutGrid />, path: "/dashboard" },
+      { name: "Inventario", icon: <LuPackage />, path: "/inventory" },
+      { name: "Facturacion", icon: <LuFileText />, path: "/billing" },
     ],
   },
   {

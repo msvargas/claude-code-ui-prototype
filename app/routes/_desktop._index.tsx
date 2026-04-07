@@ -3,6 +3,7 @@ import { LuCheck, LuUsers, LuUser, LuEye, LuEyeOff } from 'react-icons/lu';
 import { useSgiAuth } from '~/context/sgi-auth-context';
 import { Input } from '~/components/sgi/input/Input';
 import { Button } from '~/components/sgi/button/Button';
+import logoSrc from '~/assets/logo-lacaja-ai.png';
 import styles from './_desktop._index.module.scss';
 
 type Role = 'admin' | 'member';
@@ -34,7 +35,9 @@ function LoginForm() {
       {/* Left panel */}
       <div className={styles.leftPanel}>
         <div className={styles.logoBlock}>
-          <div className={styles.logoMark} aria-hidden="true">C</div>
+          <div className={styles.logoMark} aria-hidden="true">
+            <img src={logoSrc} alt="" className={styles.logoImage} />
+          </div>
           <span className={styles.logoName}>LaCaja AI</span>
           <span className={styles.logoTagline}>Sistema de Gestion Integral</span>
         </div>
@@ -109,6 +112,7 @@ function LoginForm() {
                 placeholder="••••••••"
                 value={password}
                 onChange={setPassword}
+                className={styles.passwordInput}
               />
               <button
                 type="button"

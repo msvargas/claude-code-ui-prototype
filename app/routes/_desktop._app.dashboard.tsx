@@ -12,7 +12,6 @@ import {
 } from 'recharts';
 import { LuChevronRight } from 'react-icons/lu';
 import { KpiCard } from '~/components/sgi/kpi-card/KpiCard';
-import { Fab } from '~/components/sgi/fab/Fab';
 import { Card, CardHeader } from '~/components/sgi/card/Card';
 import { Badge } from '~/components/sgi/badge/Badge';
 import { PRODUCTS, getLowStockProducts, formatCOP } from '~/data/products';
@@ -116,11 +115,13 @@ export default function DashboardPage() {
                 <Tooltip
                   formatter={(value: unknown) => [formatCOP(typeof value === 'number' ? value : 0), 'Ventas']}
                   contentStyle={{
-                    background: '#1C1A3E',
-                    border: 'none',
+                    background: '#FFFFFF',
+                    border: '1px solid #DDDDF0',
                     borderRadius: 8,
-                    fontSize: 12,
-                    color: '#E8E7F8',
+                    fontSize: 13,
+                    color: '#1C1A3E',
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                    padding: '8px 12px',
                   }}
                 />
                 <Area
@@ -142,14 +143,14 @@ export default function DashboardPage() {
           <CardHeader title="Metodos de Pago" />
           <div className={styles.donutContainer}>
             <div className={styles.donutChartWrap}>
-              <ResponsiveContainer width="100%" height={130}>
+              <ResponsiveContainer width="100%" height={150}>
                 <PieChart>
                   <Pie
                     data={PAYMENT_BREAKDOWN as unknown as Record<string, unknown>[]}
                     cx="50%"
                     cy="50%"
-                    innerRadius={38}
-                    outerRadius={54}
+                    innerRadius={42}
+                    outerRadius={58}
                     paddingAngle={2}
                     dataKey="value"
                     strokeWidth={0}
@@ -158,6 +159,18 @@ export default function DashboardPage() {
                       <Cell key={entry.name} fill={entry.color} />
                     ))}
                   </Pie>
+                  <Tooltip
+                    formatter={(value: unknown) => [`${value}%`, '']}
+                    contentStyle={{
+                      background: '#FFFFFF',
+                      border: '1px solid #DDDDF0',
+                      borderRadius: 8,
+                      fontSize: 13,
+                      color: '#1C1A3E',
+                      boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                      padding: '8px 12px',
+                    }}
+                  />
                 </PieChart>
               </ResponsiveContainer>
               <div className={styles.donutCenter}>
@@ -266,7 +279,6 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      <Fab path="/billing" label="Nueva Factura" />
     </div>
   );
 }

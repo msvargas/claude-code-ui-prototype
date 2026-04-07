@@ -15,7 +15,6 @@ import { Card } from '~/components/sgi/card/Card';
 import { Badge } from '~/components/sgi/badge/Badge';
 import { Button } from '~/components/sgi/button/Button';
 import { SearchInput, Input } from '~/components/sgi/input/Input';
-import { Fab } from '~/components/sgi/fab/Fab';
 import { Toolbar } from '~/components/sgi/toolbar/Toolbar';
 import { Modal } from '~/components/sgi/modal/Modal';
 import { Select } from '~/components/sgi/select/Select';
@@ -574,7 +573,6 @@ export default function InventoryPage() {
         </div>
       </Modal>
 
-      <Fab path="/billing" label="Nueva Factura" />
     </div>
   );
 }
