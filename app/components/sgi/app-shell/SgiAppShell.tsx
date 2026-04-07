@@ -1,5 +1,4 @@
 import { Outlet, useMatches } from 'react-router';
-import { SgiAuthProvider } from '~/context/sgi-auth-context';
 import { SgiSidebar } from '~/components/sgi/sidebar/SgiSidebar';
 import { SgiTopbar } from '~/components/sgi/topbar/SgiTopbar';
 import styles from './sgi-app-shell.module.scss';
@@ -18,15 +17,13 @@ export function SgiAppShell() {
 
   return (
     <div data-sgi className={styles.shell}>
-      <SgiAuthProvider>
-        <SgiSidebar />
-        <div className={styles.main}>
-          <SgiTopbar title={title} subtitle={subtitle} />
-          <div className={styles.content}>
-            <Outlet />
-          </div>
+      <SgiSidebar />
+      <div className={styles.main}>
+        <SgiTopbar title={title} subtitle={subtitle} />
+        <div className={styles.content}>
+          <Outlet />
         </div>
-      </SgiAuthProvider>
+      </div>
     </div>
   );
 }

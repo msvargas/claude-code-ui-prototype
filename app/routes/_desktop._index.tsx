@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { LuCheck, LuUsers, LuUser, LuEye, LuEyeOff } from 'react-icons/lu';
-import { SgiAuthProvider, useSgiAuth } from '~/context/sgi-auth-context';
+import { useSgiAuth } from '~/context/sgi-auth-context';
 import { Input } from '~/components/sgi/input/Input';
 import { Button } from '~/components/sgi/button/Button';
 import styles from './_desktop._index.module.scss';
@@ -142,9 +142,5 @@ function LoginForm() {
 }
 
 export default function LoginPage() {
-  return (
-    <SgiAuthProvider>
-      <LoginForm />
-    </SgiAuthProvider>
-  );
+  return <LoginForm />;
 }

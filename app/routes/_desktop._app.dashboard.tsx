@@ -188,7 +188,7 @@ export default function DashboardPage() {
           <CardHeader
             title="Ventas Recientes"
             action={
-              <Link to="/invoices" className={styles.viewAllLink}>
+              <Link to="/billing" className={styles.viewAllLink}>
                 Ver todas
                 <LuChevronRight size={14} />
               </Link>
