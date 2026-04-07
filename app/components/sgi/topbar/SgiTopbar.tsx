@@ -1,21 +1,24 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router';
-import { LuPlus, LuLogOut } from 'react-icons/lu';
-import { ThemeToggle } from '~/components/sgi/theme-toggle/ThemeToggle';
+import { useLocation, useNavigate } from 'react-router';
+import {
+  LuLogOut,
+  LuPanelLeftClose,
+  LuPanelLeftOpen,
+  LuChevronLeft,
+  LuChevronRight,
+} from 'react-icons/lu';
+import { useSgiTheme } from '~/hooks/useSgiTheme';
+import type { SgiTheme } from '~/hooks/useSgiTheme';
 import { useSgiAuth } from '~/context/sgi-auth-context';
+import { formatRelativeTime } from '~/lib/sgi/format';
 import styles from './sgi-topbar.module.scss';
 
 interface SgiTopbarProps {
   readonly title: string;
   readonly subtitle?: string;
-}
-
-function formatDateEs(date: Date): string {
-  return date.toLocaleDateString('es-CO', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  });
+  readonly backLabel?: string;
+  readonly sidebarCollapsed?: boolean;
+  readonly onToggleSidebar?: () => void;
 }
 
 const ROLE_LABELS: Record<'admin' | 'member', string> = {
@@ -23,31 +26,43 @@ const ROLE_LABELS: Record<'admin' | 'member', string> = {
   member: 'Auxiliar',
 };
 
-export function SgiTopbar({ title, subtitle }: SgiTopbarProps) {
-  const [formattedDate, setFormattedDate] = useState('');
+export function SgiTopbar({
+  title,
+  subtitle,
+  backLabel,
+  sidebarCollapsed,
+  onToggleSidebar,
+}: SgiTopbarProps) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [historyIndex, setHistoryIndex] = useState(() => window.history.state?.idx ?? 0);
+  const [lastSyncedAt] = useState(() => new Date());
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const { role, userName, userInitials, logout } = useSgiAuth();
+  const { theme, setExplicit: setTheme } = useSgiTheme();
 
+  // Track history position to enable/disable ← → buttons
   useEffect(() => {
-    setFormattedDate(formatDateEs(new Date()));
-  }, []);
+    setHistoryIndex(window.history.state?.idx ?? 0);
+  }, [location]);
 
+  // Close dropdown on outside click
   useEffect(() => {
     if (!userMenuOpen) return;
-
     const handleClick = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
         setUserMenuOpen(false);
       }
     };
-
     document.addEventListener('mousedown', handleClick);
     return () => document.removeEventListener('mousedown', handleClick);
   }, [userMenuOpen]);
 
-  const toggleMenu = () => setUserMenuOpen((prev) => !prev);
+  const canGoBack = historyIndex > 0;
+  const canGoForward = historyIndex < window.history.length - 1;
 
+  const toggleMenu = () => setUserMenuOpen((prev) => !prev);
   const handleLogout = () => {
     setUserMenuOpen(false);
     logout();
@@ -56,21 +71,85 @@ export function SgiTopbar({ title, subtitle }: SgiTopbarProps) {
   return (
     <header className={styles.topbar}>
       <div className={styles.left}>
-        <h1 className={styles.title}>{title}</h1>
+        {/* Sidebar toggle */}
+        {onToggleSidebar && (
+          <button
+            type="button"
+            className={styles.sidebarToggle}
+            onClick={onToggleSidebar}
+            aria-label={sidebarCollapsed ? 'Expandir barra lateral' : 'Colapsar barra lateral'}
+            aria-pressed={!sidebarCollapsed}
+          >
+            {sidebarCollapsed ? (
+              <LuPanelLeftOpen size={16} strokeWidth={2} aria-hidden="true" />
+            ) : (
+              <LuPanelLeftClose size={16} strokeWidth={2} aria-hidden="true" />
+            )}
+          </button>
+        )}
+
+        {/* History navigation — Task 3 */}
+        <div className={styles.histGroup}>
+          <button
+            type="button"
+            className={styles.histBtn}
+            onClick={() => navigate(-1)}
+            disabled={!canGoBack}
+            aria-label="Ir atrás"
+          >
+            <LuChevronLeft size={14} strokeWidth={2.5} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className={styles.histBtn}
+            onClick={() => navigate(1)}
+            disabled={!canGoForward}
+            aria-label="Ir adelante"
+          >
+            <LuChevronRight size={14} strokeWidth={2.5} aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* Contextual back label pill — Task 7 (renders only on detail routes) */}
+        {backLabel && (
+          <>
+            <button
+              type="button"
+              className={styles.backPill}
+              onClick={() => navigate(-1)}
+              aria-label={`Volver a ${backLabel}`}
+            >
+              <LuChevronLeft size={11} strokeWidth={2.5} aria-hidden="true" />
+              {backLabel}
+            </button>
+            <div className={styles.topbarSep} aria-hidden="true" />
+          </>
+        )}
+
+        <div className={styles.topbarSep} aria-hidden="true" />
+
+        {/* Title — Task 4: prefix when sidebar is collapsed */}
+        <div className={styles.titleBlock}>
+          {sidebarCollapsed && (
+            <>
+              <span className={styles.titleAppName}>LaCajaAI</span>
+              <span className={styles.titleSep} aria-hidden="true">|</span>
+            </>
+          )}
+          <h1 className={styles.title}>{title}</h1>
+        </div>
+
         {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-
-        {/* Nueva Factura CTA — left side, like v0's "New Chat" */}
-        <Link to="/billing" className={styles.newInvoiceButton} aria-label="Nueva Factura">
-          <LuPlus size={14} strokeWidth={2.5} aria-hidden="true" />
-          <span>Nueva Factura</span>
-        </Link>
       </div>
-      <div className={styles.right}>
-        {/* Theme toggle */}
-        <ThemeToggle />
 
-        {/* Sync badge + date (compact) */}
-        <span className={styles.syncBadge} role="status" aria-label="Estado de sincronizacion: sincronizado">
+      <div className={styles.right}>
+        {/* Sync badge — Task 6: tooltip with last sync time */}
+        <span
+          className={styles.syncBadge}
+          role="status"
+          aria-label="Estado de sincronizacion: sincronizado"
+          title={`Última sincronización: ${formatRelativeTime(lastSyncedAt)}`}
+        >
           <svg
             className={styles.syncDot}
             viewBox="0 0 8 8"
@@ -83,13 +162,8 @@ export function SgiTopbar({ title, subtitle }: SgiTopbarProps) {
           </svg>
           Sincronizado
         </span>
-        {formattedDate && (
-          <time className={styles.dateText} dateTime={new Date().toISOString().split('T')[0]}>
-            {formattedDate}
-          </time>
-        )}
 
-        {/* User avatar + dropdown */}
+        {/* User avatar + dropdown — Task 5: theme pill added, date removed */}
         <div className={styles.userMenuWrap} ref={menuRef}>
           <button
             type="button"
@@ -108,6 +182,31 @@ export function SgiTopbar({ title, subtitle }: SgiTopbarProps) {
                 <span className={styles.userDropdownName}>{userName}</span>
                 <span className={styles.userDropdownRole}>{ROLE_LABELS[role]}</span>
               </div>
+              <div className={styles.userDropdownDivider} aria-hidden="true" />
+
+              {/* Theme row */}
+              <div className={styles.userDropdownThemeRow}>
+                <span className={styles.userDropdownThemeLabel}>Tema</span>
+                <div className={styles.themePill} role="group" aria-label="Seleccionar tema">
+                  <button
+                    type="button"
+                    className={`${styles.themePillOpt} ${theme === 'light' ? styles.themePillOptActive : ''}`}
+                    onClick={() => setTheme('light' as SgiTheme)}
+                    aria-pressed={theme === 'light'}
+                  >
+                    Claro
+                  </button>
+                  <button
+                    type="button"
+                    className={`${styles.themePillOpt} ${theme === 'dark' ? styles.themePillOptActive : ''}`}
+                    onClick={() => setTheme('dark' as SgiTheme)}
+                    aria-pressed={theme === 'dark'}
+                  >
+                    Oscuro
+                  </button>
+                </div>
+              </div>
+
               <div className={styles.userDropdownDivider} aria-hidden="true" />
               <button
                 type="button"

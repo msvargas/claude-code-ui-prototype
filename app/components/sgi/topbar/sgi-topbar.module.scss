@@ -10,13 +10,156 @@
   flex-shrink: 0;
 }
 
-// ---- Left: title + subtitle + action button ----
+// ---- Sidebar toggle ----
+
+.sidebarToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: none;
+  border-radius: var(--sgi-radius-sm);
+  color: var(--sgi-color-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color var(--sgi-duration-fast) ease;
+
+  &:hover {
+    color: var(--sgi-color-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// ---- History navigation buttons ----
+
+.histGroup {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.histBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: none;
+  border: 1px solid var(--sgi-color-border);
+  border-radius: var(--sgi-radius-sm);
+  color: var(--sgi-color-text);
+  cursor: pointer;
+  transition:
+    background var(--sgi-duration-fast) ease,
+    border-color var(--sgi-duration-fast) ease;
+
+  &:hover:not(:disabled) {
+    background: var(--sgi-color-surface);
+    border-color: var(--sgi-color-primary);
+  }
+
+  &:disabled {
+    opacity: 0.25;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// ---- Topbar separator ----
+
+.topbarSep {
+  width: 1px;
+  height: 16px;
+  background: var(--sgi-color-border);
+  flex-shrink: 0;
+}
+
+// ---- Contextual back label pill ----
+
+.backPill {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 10px 3px 6px;
+  border-radius: var(--sgi-radius-full);
+  border: 1px solid var(--sgi-color-border);
+  background: none;
+  font-size: 11px;
+  font-family: var(--sgi-font-primary);
+  color: var(--sgi-color-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    border-color var(--sgi-duration-fast) ease,
+    color var(--sgi-duration-fast) ease;
+
+  &:hover {
+    border-color: var(--sgi-color-primary);
+    color: var(--sgi-color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// ---- Left: title block ----
 
 .left {
   display: flex;
   align-items: center;
-  gap: var(--sgi-space-lg);
+  gap: var(--sgi-space-sm);
   min-width: 0;
+  overflow: hidden;
+}
+
+.titleBlock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.titleAppName {
+  font-size: 17px;
+  font-weight: var(--sgi-font-weight-bold);
+  color: var(--sgi-color-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.titleSep {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--sgi-color-muted);
+  flex-shrink: 0;
+  user-select: none;
 }
 
 .title {
@@ -36,6 +179,7 @@
   color: var(--sgi-color-muted);
   line-height: 1.2;
   margin: 0;
+  flex-shrink: 0;
 }
 
 // ---- Right: actions + user ----
@@ -45,39 +189,6 @@
   align-items: center;
   gap: var(--sgi-space-sm);
   flex-shrink: 0;
-}
-
-// ---- Nueva Factura CTA button ----
-
-.newInvoiceButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 36px;
-  padding: 0 12px;
-  background: var(--sgi-color-primary);
-  color: var(--sgi-primitive-white);
-  font-size: 13px;
-  font-weight: var(--sgi-font-weight-semibold);
-  font-family: var(--sgi-font-primary);
-  border-radius: var(--sgi-radius-md);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: filter var(--sgi-duration-fast) ease;
-  box-shadow: var(--sgi-button-primary-shadow);
-
-  &:hover {
-    filter: brightness(1.07);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--sgi-color-primary);
-    outline-offset: 2px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
 }
 
 // ---- Sync badge ----
@@ -94,17 +205,12 @@
   padding: 3px 10px;
   line-height: 1;
   white-space: nowrap;
+  cursor: default;
 }
 
 .syncDot {
   flex-shrink: 0;
   color: var(--sgi-color-success);
-}
-
-.dateText {
-  font-size: var(--sgi-text-xs);
-  color: var(--sgi-color-muted);
-  white-space: nowrap;
 }
 
 // ---- User avatar + dropdown ----
@@ -153,7 +259,7 @@
   border: 1px solid var(--sgi-color-border);
   border-radius: var(--sgi-radius-md);
   padding: 8px;
-  min-width: 180px;
+  min-width: 200px;
   box-shadow: var(--sgi-button-primary-shadow);
   z-index: 100;
 }
@@ -184,6 +290,55 @@
   margin: 0 -8px;
 }
 
+// ---- Theme row in dropdown ----
+
+.userDropdownThemeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px;
+}
+
+.userDropdownThemeLabel {
+  font-size: 13px;
+  color: var(--sgi-color-text);
+}
+
+.themePill {
+  display: flex;
+  background: var(--sgi-color-surface);
+  border: 1px solid var(--sgi-color-border);
+  border-radius: var(--sgi-radius-full);
+  padding: 2px;
+  gap: 2px;
+}
+
+.themePillOpt {
+  padding: 3px 10px;
+  border-radius: var(--sgi-radius-full);
+  border: none;
+  background: none;
+  font-size: 11px;
+  font-weight: var(--sgi-font-weight-semibold);
+  font-family: var(--sgi-font-primary);
+  color: var(--sgi-color-muted);
+  cursor: pointer;
+  transition:
+    background var(--sgi-duration-fast) ease,
+    color var(--sgi-duration-fast) ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.themePillOptActive {
+  background: var(--sgi-color-primary);
+  color: var(--sgi-primitive-white);
+}
+
+// ---- Logout ----
+
 .userDropdownLogout {
   display: flex;
   align-items: center;
@@ -197,7 +352,9 @@
   font-family: var(--sgi-font-primary);
   color: var(--sgi-color-muted);
   border-radius: var(--sgi-radius-sm);
-  transition: color var(--sgi-duration-fast) ease, background var(--sgi-duration-fast) ease;
+  transition:
+    color var(--sgi-duration-fast) ease,
+    background var(--sgi-duration-fast) ease;
   text-align: left;
 
   &:hover {
