@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router';
+import { NavLink, Link } from 'react-router';
 import {
   LuLayoutGrid,
   LuPackage,
@@ -8,10 +8,11 @@ import {
   LuDollarSign,
   LuActivity,
   LuChartPie,
+  LuPlus,
 } from 'react-icons/lu';
 import { useSgiAuth } from '~/context/sgi-auth-context';
 import { getLowStockProducts, PRODUCTS } from '~/data/products';
-import logoSrc from '~/assets/logo-lacaja-ai.png';
+import { SgiLogoMark } from '~/components/sgi/logo/SgiLogoMark';
 import styles from './sgi-sidebar.module.scss';
 
 interface NavItem {
@@ -53,19 +54,35 @@ const NAV_SECTIONS: readonly NavSection[] = [
   },
 ];
 
+interface SgiSidebarProps {
+  isCollapsed?: boolean;
+}
+
 const lowStockCount = getLowStockProducts(PRODUCTS).length;
 
-export function SgiSidebar() {
+export function SgiSidebar({ isCollapsed = false }: SgiSidebarProps) {
   const { role } = useSgiAuth();
 
+  const sidebarClass = [styles.sidebar, isCollapsed ? styles.sidebarCollapsed : '']
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <nav className={styles.sidebar} aria-label="Navegacion principal">
+    <nav className={sidebarClass} aria-label="Navegacion principal">
       {/* Logo area */}
       <div className={styles.logoArea}>
         <div className={styles.logoRow}>
-          <img src={logoSrc} alt="LaCaja AI" className={styles.logoImage} />
+          <SgiLogoMark size={32} />
           <span className={styles.logoName}>LaCaja AI</span>
         </div>
+      </div>
+
+      {/* Nueva Factura CTA */}
+      <div className={styles.newInvoiceWrap}>
+        <Link to="/billing" className={styles.newInvoiceButton}>
+          <LuPlus size={14} strokeWidth={2.5} aria-hidden="true" />
+          <span className={styles.newInvoiceLabel}>Nueva Factura</span>
+        </Link>
       </div>
 
       {/* Navigation sections */}

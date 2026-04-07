@@ -9,4 +9,6 @@ __pycache__/
 .playwright-mcp/
 /test-results/
 /playwright-report/
-.stylelintcache
+.stylelintcache.kb
+.kb
+.superpowers/

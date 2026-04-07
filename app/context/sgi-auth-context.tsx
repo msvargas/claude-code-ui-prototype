@@ -45,14 +45,14 @@ export function SgiAuthProvider({ children }: { children: ReactNode }) {
         userName: profile.userName,
         userInitials: profile.userInitials,
       });
-      navigate('/dashboard');
+      navigate('/dashboard', { replace: true });
     },
     [navigate],
   );
 
   const logout = useCallback(() => {
     setState(INITIAL_STATE);
-    navigate('/');
+    navigate('/', { replace: true });
   }, [navigate]);
 
   return (

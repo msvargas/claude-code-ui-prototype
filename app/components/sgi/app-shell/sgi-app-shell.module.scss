@@ -2,9 +2,30 @@
   display: flex;
   height: 100%;
   overflow: hidden;
+  position: relative;
   container-type: inline-size;
   container-name: sgi-shell;
 }
+
+// ---- Sidebar container ----
+
+.sidebarContainer {
+  display: flex;
+  flex-shrink: 0;
+  width: var(--sgi-sidebar-width);
+  position: relative;
+transition: width var(--sgi-duration-normal) ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.sidebarContainerCollapsed {
+  width: 0;
+}
+
+// ---- Main content area ----
 
 .main {
   flex: 1;
@@ -14,6 +35,66 @@
   background: var(--sgi-color-surface);
   min-width: 0;
 }
+
+// ---- Nueva Factura FAB (visible only when sidebar is collapsed) ----
+
+.fab {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: var(--sgi-radius-full);
+  background: var(--sgi-color-primary);
+  color: var(--sgi-primitive-white);
+  box-shadow: var(--sgi-button-primary-shadow);
+  text-decoration: none;
+  transition: filter var(--sgi-duration-fast) ease;
+
+  &:hover {
+    filter: brightness(1.08);
+
+    .fabLabel {
+      max-width: 120px;
+      margin-right: var(--sgi-space-sm);
+      opacity: 1;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-primitive-white);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover .fabLabel {
+      transition: none;
+    }
+  }
+}
+
+// Label sits LEFT of the icon so the pill expands leftward (FAB is right-anchored)
+.fabLabel {
+  font-size: 13px;
+  font-weight: var(--sgi-font-weight-semibold);
+  font-family: var(--sgi-font-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 0;
+  opacity: 0;
+  margin-right: 0;
+  transition:
+    max-width var(--sgi-duration-normal) ease,
+    margin-right var(--sgi-duration-normal) ease,
+    opacity var(--sgi-duration-fast) ease;
+}
+
+// ---- Content area ----
 
 .content {
   flex: 1;

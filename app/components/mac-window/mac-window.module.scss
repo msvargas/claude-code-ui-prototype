@@ -191,8 +191,6 @@
 .content {
   flex: 1;
   overflow: auto;
-  background: var(--color-prototype-bg);
-  color: var(--color-prototype-text);
-  transition: background var(--duration-normal) var(--ease-out-expo),
-              color var(--duration-normal) var(--ease-out-expo);
+  background: var(--color-window-bg);
+  color: var(--color-text-primary);
 }

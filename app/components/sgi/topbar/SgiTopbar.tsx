@@ -143,27 +143,7 @@ export function SgiTopbar({
       </div>
 
       <div className={styles.right}>
-        {/* Sync badge — Task 6: tooltip with last sync time */}
-        <span
-          className={styles.syncBadge}
-          role="status"
-          aria-label="Estado de sincronizacion: sincronizado"
-          title={`Última sincronización: ${formatRelativeTime(lastSyncedAt)}`}
-        >
-          <svg
-            className={styles.syncDot}
-            viewBox="0 0 8 8"
-            width="8"
-            height="8"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <circle cx="4" cy="4" r="3" fill="currentColor" />
-          </svg>
-          Sincronizado
-        </span>
-
-        {/* User avatar + dropdown — Task 5: theme pill added, date removed */}
+        {/* User avatar + dropdown */}
         <div className={styles.userMenuWrap} ref={menuRef}>
           <button
             type="button"
@@ -182,6 +162,19 @@ export function SgiTopbar({
                 <span className={styles.userDropdownName}>{userName}</span>
                 <span className={styles.userDropdownRole}>{ROLE_LABELS[role]}</span>
               </div>
+              {/* Sync status row */}
+              <div className={styles.userDropdownSyncRow}>
+                <div className={styles.userDropdownSyncStatus}>
+                  <svg width="7" height="7" viewBox="0 0 7 7" aria-hidden="true">
+                    <circle cx="3.5" cy="3.5" r="3.5" fill="var(--sgi-color-success)" />
+                  </svg>
+                  <span>Sincronizado</span>
+                </div>
+                <span className={styles.userDropdownSyncTime}>
+                  {formatRelativeTime(lastSyncedAt)}
+                </span>
+              </div>
+
               <div className={styles.userDropdownDivider} aria-hidden="true" />
 
               {/* Theme row */}

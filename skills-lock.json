@@ -31,6 +31,16 @@
       "sourceType": "github",
       "computedHash": "4b03286f1dc45da3e1a76a71c0c62729b4887c814dff3084345889cb4780a3a2"
     },
+    "caveman": {
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github",
+      "computedHash": "aa7939fc4d1fe31484090290da77f2d21e026aa4b34b329d00e6630feb985d75"
+    },
+    "caveman-compress": {
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github",
+      "computedHash": "e4c29374a298ec3ddd3a6a355c72d8febe8fb8145a9eee950bbf221ee43a049d"
+    },
     "clarify": {
       "source": "pbakaus/impeccable",
       "sourceType": "github",
@@ -50,6 +60,10 @@
       "source": "pbakaus/impeccable",
       "sourceType": "github",
       "computedHash": "80127e9c695f768f5df70b9f62ad51cdfb3b4892791c4d901214b08f3be8d37e"
+    },
+    "design-heuristics": {
+      "source": "local",
+      "sourceType": "local"
     },
     "distill": {
       "source": "pbakaus/impeccable",
@@ -91,6 +105,14 @@
       "sourceType": "github",
       "computedHash": "f8ce420b3c78b90707704122264da76514c793ac0e12fb9540ace68d257c231c"
     },
+    "interaction-design": {
+      "source": "ibelick/ui-skills",
+      "sourceType": "github"
+    },
+    "interface-design": {
+      "source": "ibelick/ui-skills",
+      "sourceType": "github"
+    },
     "normalize": {
       "source": "pbakaus/impeccable",
       "sourceType": "github",
@@ -116,10 +138,18 @@
       "sourceType": "github",
       "computedHash": "33a8b5195481719e954b71762de56faaabc68c479602673894e0d0e47336756b"
     },
+    "prompt-optimizer": {
+      "source": "superpowers",
+      "sourceType": "plugin"
+    },
     "quieter": {
       "source": "pbakaus/impeccable",
       "sourceType": "github",
       "computedHash": "6066e73875e4770e624641355cc04662ce75d2b1d1a3673e24dcbd0ec8936297"
+    },
+    "tdd-workflow": {
+      "source": "everything-claude-code",
+      "sourceType": "plugin"
     },
     "teach-impeccable": {
       "source": "pbakaus/impeccable",
@@ -131,12 +161,12 @@
       "sourceType": "github",
       "computedHash": "0259de15644a89550cfd6a936a8e1866dcb35d20ccc96197614459233a9bcdb3"
     },
-    "interaction-design": {
-      "source": "ibelick/ui-skills",
+    "ui-ux-pro-max": {
+      "source": "nextlevelbuilder/ui-ux-pro-max",
       "sourceType": "github"
     },
-    "interface-design": {
-      "source": "ibelick/ui-skills",
+    "ui-ux-reviewer": {
+      "source": "galaxy4276/ui-ux-reviewer",
       "sourceType": "github"
     },
     "wcag-audit-patterns": {
@@ -146,26 +176,6 @@
     "web-design-guidelines": {
       "source": "vercel-labs/web-interface-guidelines",
       "sourceType": "github"
-    },
-    "ui-ux-pro-max": {
-      "source": "nextlevelbuilder/ui-ux-pro-max",
-      "sourceType": "github"
-    },
-    "ui-ux-reviewer": {
-      "source": "galaxy4276/ui-ux-reviewer",
-      "sourceType": "github"
-    },
-    "design-heuristics": {
-      "source": "local",
-      "sourceType": "local"
-    },
-    "prompt-optimizer": {
-      "source": "superpowers",
-      "sourceType": "plugin"
-    },
-    "tdd-workflow": {
-      "source": "everything-claude-code",
-      "sourceType": "plugin"
     }
   }
 }

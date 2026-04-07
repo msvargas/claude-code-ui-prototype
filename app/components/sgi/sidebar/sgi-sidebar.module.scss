@@ -9,54 +9,24 @@
   flex-direction: column;
   overflow: hidden;
   flex-shrink: 0;
-  transition: width var(--sgi-duration-normal) ease, min-width var(--sgi-duration-normal) ease;
+  transition:
+    width var(--sgi-duration-normal) ease,
+    min-width var(--sgi-duration-normal) ease,
+    opacity var(--sgi-duration-normal) ease;
 
-  /* Collapse to icon-only at narrow shell widths */
-  @container sgi-shell (max-width: 700px) {
-    width: 60px;
-    min-width: 60px;
-  }
-
-  /* Hide entirely at very narrow widths */
-  @container sgi-shell (max-width: 400px) {
-    width: 0;
-    min-width: 0;
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 
-/* ---- Icon-only mode: hide text elements at narrow widths ---- */
-@container sgi-shell (max-width: 700px) {
-  .logoText,
-  .sectionLabel,
-  .navLabel,
-  .navBadge,
-  .tenantName {
-    display: none;
-  }
-
-  .logoArea {
-    padding: 12px 0;
-    display: flex;
-    justify-content: center;
-  }
-
-  .navItem {
-    justify-content: center;
-    padding: var(--sgi-space-sm);
-    border-left-width: 0;
-    border-bottom: 3px solid transparent;
-  }
-
-  .navItemActive {
-    border-bottom-color: var(--sgi-nav-item-active-border);
-    border-left-color: transparent;
-  }
-
-  .logoutArea {
-    align-items: center;
-    padding: 10px var(--sgi-space-sm);
-  }
+// Collapsed: fully hidden (zero width)
+.sidebarCollapsed {
+  width: 0;
+  min-width: 0;
+  opacity: 0;
 }
+
+
 
 // ---- Logo area ----
 
@@ -84,6 +54,49 @@
   font-weight: var(--sgi-font-weight-bold);
   color: var(--sgi-primitive-white);
   line-height: 1.2;
+}
+
+// ---- Nueva Factura CTA ----
+
+.newInvoiceWrap {
+  padding: var(--sgi-space-sm) var(--sgi-space-md);
+  flex-shrink: 0;
+}
+
+.newInvoiceButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sgi-space-sm);
+  width: 100%;
+  height: 34px;
+  background: var(--sgi-color-primary);
+  color: var(--sgi-primitive-white);
+  font-size: 13px;
+  font-weight: var(--sgi-font-weight-semibold);
+  font-family: var(--sgi-font-primary);
+  border-radius: var(--sgi-radius-md);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgb(72 69 168 / 30%);
+  transition: filter var(--sgi-duration-fast) ease;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgb(255 255 255 / 60%);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.newInvoiceLabel {
+  flex-shrink: 0;
 }
 
 // ---- Nav sections ----
