@@ -1,10 +1,10 @@
 # UI Prototype — Interactive Layout
 
-Interactive prototyping environment with macOS-native aesthetics. Use this template to prototype UI components and full app layouts inside a simulated desktop experience.
+macOS-native proto env. Template for UI components + full app layouts inside simulated desktop.
 
 ## First Time Setup
 
-**Before writing any code**, run the design system setup:
+**Before writing any code**, run design system setup:
 
 ```bash
 npm install
@@ -12,11 +12,11 @@ npm run setup:design   # choose token prefix + design system (one-time)
 npm run dev
 ```
 
-`setup:design` asks for:
-1. Your CSS token prefix (e.g. `--myapp-`, `--ds-`)
-2. A design system from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (58 options) — or skip to fill `DESIGN.md` manually
+`setup:design` asks:
+1. CSS token prefix (e.g. `--myapp-`, `--ds-`)
+2. Design system from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (58 options) — or skip, fill `DESIGN.md` manually
 
-After setup: fill in token values in `app/styles/tokens.css`, then read [INSTRUCTIONS.md](INSTRUCTIONS.md).
+After setup: fill token values in `app/styles/tokens.css`, read [INSTRUCTIONS.md](INSTRUCTIONS.md).
 
 ## Quick Start
 
@@ -29,7 +29,7 @@ npm run validate     # Full check: typecheck + lint
 
 ## Required Plugins
 
-Plugins can't be auto-installed — each team member must run these once:
+Plugins not auto-installed — each member run once:
 
 ```bash
 # Core (required)
@@ -54,17 +54,17 @@ Plugins can't be auto-installed — each team member must run these once:
 
 ## React Compiler
 
-The React Compiler is **enabled project-wide**. It auto-memoizes components and hooks at build time — no manual `useMemo`, `useCallback`, or `React.memo` needed.
+React Compiler **enabled project-wide**. Auto-memoizes components + hooks at build time — no manual `useMemo`, `useCallback`, `React.memo` needed.
 
 **Coding rules enforced by the compiler:**
 
-- Never mutate props, state, or values derived from them during render
+- Never mutate props, state, or derived values during render
 - Never call hooks conditionally or inside loops
-- Keep all side effects inside `useEffect` or event handlers
+- Side effects only in `useEffect` or event handlers
 
-If a component violates the [Rules of React](https://react.dev/reference/rules), the compiler skips it safely and emits a warning. To explicitly opt a function out, add `"use no memo"` as its first line.
+Component violates [Rules of React](https://react.dev/reference/rules) → compiler skips safely, emits warning. Opt out: add `"use no memo"` as first line.
 
-**Do not add manual memoization** (`useMemo`, `useCallback`, `React.memo`) to new components — the compiler makes them redundant and they add noise.
+**Do not add manual memoization** (`useMemo`, `useCallback`, `React.memo`) to new components — compiler makes redundant, adds noise.
 
 ## Two Layouts
 
@@ -90,35 +90,35 @@ If a component violates the [Rules of React](https://react.dev/reference/rules),
 
 ## Rules (`.claude/rules/`)
 
-19 path-scoped rules in 4 subfolders auto-load based on file type: `design/` (7), `typescript/` (5), `web/` (6), `scss/` (1). Full reference: `docs/rules.md`.
+19 path-scoped rules, 4 subfolders, auto-load by file type: `design/` (7), `typescript/` (5), `web/` (6), `scss/` (1). Ref: `docs/rules.md`.
 
 @docs/rules.md
 
-Rules tell Claude **how to make it look good and write it correctly**. Skills (`/audit`, `/critique`) tell Claude **how to evaluate** what was built.
+Rules → **how to make it look good + write correctly**. Skills (`/audit`, `/critique`) → **how to evaluate** what was built.
 
 ---
 
 ## Development Workflow: Plan → TDD → Execute
 
-Follow this workflow for every new feature or component:
+Follow for every new feature or component:
 
 ### 1. Optimize the Prompt
 
-Before starting, use `/prompt-optimizer` to refine your request. It maps intent to the right skills, commands, and workflow stages.
+Before starting, use `/prompt-optimizer`. Maps intent to right skills, commands, workflow stages.
 
 ### 2. Plan First
 
-For any non-trivial feature:
+Any non-trivial feature:
 
 ```
 /plan <feature description>
 ```
 
-This creates a structured implementation plan with phases, risks, and dependencies. Review and approve before coding.
+Creates structured plan with phases, risks, dependencies. Review + approve before coding.
 
 ### 3. TDD: Test-Driven Development
 
-**Mandatory for all new components and features.** Use `/tdd` to enforce the workflow:
+**Mandatory all new components + features.** Use `/tdd`:
 
 ```
 RED   → Write a failing test first
@@ -128,7 +128,7 @@ IMPROVE → Refactor while tests stay green
 
 ### 4. Build with Design Agents
 
-The project has 4 specialized agents that automate the design workflow:
+4 specialized agents, automate design workflow:
 
 ```
 1. @design-advisor   → Pre-build: design direction, palette, typography
@@ -148,7 +148,7 @@ After implementation:
 
 ### 6. Git Workflow
 
-Follow [CONTRIBUTING.md](CONTRIBUTING.md) for branching and commit conventions:
+Follow [CONTRIBUTING.md](CONTRIBUTING.md) for branching + commits:
 - Use **gitflow branches**: `feature/`, `enhancement/`, `fix/`, `bugfix/`, `hotfix/`, `release/`, `migration/`, `revert-` (see [CONTRIBUTING.md](CONTRIBUTING.md) for full reference)
 - Use **worktrees** for parallel feature work: `/worktree` in Claude Code or `git worktree add`
 - **Lefthook** pre-commit hooks run automatically (typecheck + oxlint + stylelint)
@@ -182,23 +182,23 @@ User Request
 | Agent | Phase | Skills Loaded | Access | Trigger |
 |-------|-------|---------------|--------|---------|
 | `@design-advisor` | Pre-build | design-heuristics, frontend-design, interface-design | Read-only | Before building any UI component |
-| `@design-reviewer` | Post-build | critique, audit, ui-ux-reviewer, design-heuristics | Read-only | After building, for quality evaluation |
-| `@design-polisher` | Polish | polish, normalize, typeset, arrange, colorize, animate, emil-design-eng | **Write** | When UI works but needs refinement |
-| `@accessibility-hardener` | Harden | wcag-audit-patterns, harden, fixing-accessibility, fixing-motion-performance, adapt | **Write** | Before shipping, for WCAG + edge cases |
+| `@design-reviewer` | Post-build | critique, audit, ui-ux-reviewer, design-heuristics | Read-only | After building, quality eval |
+| `@design-polisher` | Polish | polish, normalize, typeset, arrange, colorize, animate, emil-design-eng | **Write** | UI works, needs polish |
+| `@accessibility-hardener` | Harden | wcag-audit-patterns, harden, fixing-accessibility, fixing-motion-performance, adapt | **Write** | Before shipping, WCAG + edge cases |
 
-Invoke with `@agent-name` in your prompt. Example: `@design-reviewer review the task card component`.
+Invoke: `@agent-name` in prompt. E.g.: `@design-reviewer review the task card component`.
 
 ---
 
 ## Skills (`.agents/skills/` → `.claude/skills/`)
 
-Full reference: `docs/skills/README.md`
+Full ref: `docs/skills/README.md`
 
 @docs/skills/README.md
 
 ### Symlink Convention (IMPORTANT)
 
-**Never create skill directories directly in `.claude/skills/`.** Always:
+**Never create skill dirs directly in `.claude/skills/`.** Always:
 
 ```bash
 # 1. Install content to .agents/skills/
@@ -209,34 +209,33 @@ cd .claude/skills
 ln -s ../../.agents/skills/<skill-name> <skill-name>
 ```
 
-The `.claude/skills/` directory must contain **only symlinks**. Real content lives in `.agents/skills/`.
+`.claude/skills/` = **symlinks only**. Real content in `.agents/skills/`.
 
 ---
 
 ## Troubleshooting
 
-**`node: command not found` con NVM + zsh** — Claude Code ejecuta comandos en un shell no-interactivo que solo sourcea `~/.zshenv`, no `~/.zshrc`. Si NVM solo está inicializado en `.zshrc`, `node` y `npm` no estarán disponibles.
+**`node: command not found` con NVM + zsh** — Claude Code usa shell no-interactivo, solo sourcea `~/.zshenv`, no `~/.zshrc`. NVM en `.zshrc` → `node`/`npm` no disponibles.
 
-Solución y detalles completos: [docs/troubleshooting-node-nvm-zsh.md](docs/troubleshooting-node-nvm-zsh.md)
+Solución: [docs/troubleshooting-node-nvm-zsh.md](docs/troubleshooting-node-nvm-zsh.md)
 
 ---
 
 ## Layout & Component Conventions
 
-**Mandatory:** Always use the `_desktop` layout. Never create fullscreen routes.
+**Mandatory:** Use `_desktop` layout. No fullscreen routes.
 
 ```
 ✅ CORRECT:   app/routes/_desktop.my-feature.tsx   → renders INSIDE MacWindow
 ❌ WRONG:     app/routes/my-feature.tsx             → fullscreen route, no layout
 ```
 
-Every new component must follow the 4-step process:
+Every new component, 4-step process:
 1. Create in `app/components/<name>/` (co-locate `.tsx` + `.module.scss`)
 2. Register in sidebar: `app/components/sidebar/Sidebar.tsx`
-3. Create preview route: `app/routes/ui-ux.components.<name>/route.tsx`
-   (see `ui-ux.components.task-card/` as the canonical example)
+3. Create preview route: `app/routes/ui-ux.components.<name>/route.tsx` (canonical: `ui-ux.components.task-card/`)
 4. If interactive on desktop: `app/routes/_desktop.<name>.tsx`
 
-The Control Panel (`/ui-ux`) must list ALL available components.
+Control Panel (`/ui-ux`) must list ALL components.
 
-See [INSTRUCTIONS.md](INSTRUCTIONS.md) for the full workflow, design tokens (`--proto-*`), and DESIGN.md reference.
+See [INSTRUCTIONS.md](INSTRUCTIONS.md) for workflow, design tokens (`--proto-*`), DESIGN.md ref.
