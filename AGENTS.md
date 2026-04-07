@@ -2,6 +2,22 @@
 
 Interactive prototyping environment with macOS-native aesthetics. Use this template to prototype UI components and full app layouts inside a simulated desktop experience.
 
+## First Time Setup
+
+**Before writing any code**, run the design system setup:
+
+```bash
+npm install
+npm run setup:design   # choose token prefix + design system (one-time)
+npm run dev
+```
+
+`setup:design` asks for:
+1. Your CSS token prefix (e.g. `--myapp-`, `--ds-`)
+2. A design system from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (58 options) — or skip to fill `DESIGN.md` manually
+
+After setup: fill in token values in `app/styles/tokens.css`, then read [INSTRUCTIONS.md](INSTRUCTIONS.md).
+
 ## Quick Start
 
 ```bash
@@ -202,3 +218,25 @@ The `.claude/skills/` directory must contain **only symlinks**. Real content liv
 **`node: command not found` con NVM + zsh** — Claude Code ejecuta comandos en un shell no-interactivo que solo sourcea `~/.zshenv`, no `~/.zshrc`. Si NVM solo está inicializado en `.zshrc`, `node` y `npm` no estarán disponibles.
 
 Solución y detalles completos: [docs/troubleshooting-node-nvm-zsh.md](docs/troubleshooting-node-nvm-zsh.md)
+
+---
+
+## Layout & Component Conventions
+
+**Mandatory:** Always use the `_desktop` layout. Never create fullscreen routes.
+
+```
+✅ CORRECT:   app/routes/_desktop.my-feature.tsx   → renders INSIDE MacWindow
+❌ WRONG:     app/routes/my-feature.tsx             → fullscreen route, no layout
+```
+
+Every new component must follow the 4-step process:
+1. Create in `app/components/<name>/` (co-locate `.tsx` + `.module.scss`)
+2. Register in sidebar: `app/components/sidebar/Sidebar.tsx`
+3. Create preview route: `app/routes/ui-ux.components.<name>/route.tsx`
+   (see `ui-ux.components.task-card/` as the canonical example)
+4. If interactive on desktop: `app/routes/_desktop.<name>.tsx`
+
+The Control Panel (`/ui-ux`) must list ALL available components.
+
+See [INSTRUCTIONS.md](INSTRUCTIONS.md) for the full workflow, design tokens (`--proto-*`), and DESIGN.md reference.

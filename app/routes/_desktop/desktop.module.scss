@@ -9,7 +9,4 @@
   padding-top: var(--menubar-height);
   padding-bottom: 0;
 
-  @include m.respond-to("md") {
-    padding-bottom: calc(var(--swatch-bar-height) + var(--space-md));
-  }
 }
