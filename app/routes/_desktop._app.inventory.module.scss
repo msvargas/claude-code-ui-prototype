@@ -6,15 +6,29 @@
   padding-bottom: 80px;
 }
 
+/* ---- Table overflow container ---- */
+.tableContainer {
+  overflow-x: auto;
+}
+
 /* ---- Toolbar search width ---- */
 .toolbarSearch {
   max-width: 300px;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 80px;
+
+  @container sgi-content (max-width: 500px) {
+    max-width: 140px;
+  }
 }
 
 .toolbarSelect {
   min-width: 160px;
   flex-shrink: 0;
+
+  @container sgi-content (max-width: 500px) {
+    min-width: 100px;
+  }
 }
 
 .toolbarSpacer {

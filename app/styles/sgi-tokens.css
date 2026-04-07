@@ -110,6 +110,59 @@
   color: var(--sgi-color-text);
 }
 
+/* ==========================================================================
+   Dark mode overrides — activated via [data-sgi][data-sgi-theme="dark"]
+   ========================================================================== */
+
+[data-sgi][data-sgi-theme='dark'] {
+  /* Surfaces */
+  --sgi-color-surface: var(--sgi-primitive-purple-950);
+  --sgi-color-card: var(--sgi-primitive-purple-900);
+  --sgi-color-border: var(--sgi-primitive-purple-800);
+
+  /* Text */
+  --sgi-color-text: var(--sgi-primitive-gray-800);
+  --sgi-color-muted: var(--sgi-primitive-gray-500);
+
+  /* Primary stays identical across modes */
+
+  /* Status backgrounds — darkened tints */
+  --sgi-color-success-bg: rgb(21 128 61 / 15%);
+  --sgi-color-warning-bg: rgb(180 83 9 / 15%);
+  --sgi-color-danger-bg: rgb(185 28 28 / 15%);
+  --sgi-color-info-bg: rgb(72 69 168 / 20%);
+
+  /* Input uses darkest surface */
+  --sgi-input-bg: var(--sgi-primitive-purple-950);
+}
+
+/* ==========================================================================
+   Scrollbar styling — scoped to [data-sgi], auto-adapts via tokens
+   ========================================================================== */
+
+[data-sgi] {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sgi-color-border) transparent;
+}
+
+[data-sgi] ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+[data-sgi] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-sgi] ::-webkit-scrollbar-thumb {
+  background: var(--sgi-color-border);
+  border-radius: 3px;
+}
+
+[data-sgi] ::-webkit-scrollbar-thumb:hover {
+  background: var(--sgi-color-muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-sgi] {
     --sgi-duration-fast: 0ms;

@@ -1,0 +1,32 @@
+.toggleButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--sgi-radius-md);
+  border: 1px solid var(--sgi-color-border);
+  background: transparent;
+  color: var(--sgi-color-muted);
+  cursor: pointer;
+  transition:
+    background var(--sgi-duration-fast) ease,
+    border-color var(--sgi-duration-fast) ease,
+    color var(--sgi-duration-fast) ease;
+  flex-shrink: 0;
+
+  &:hover {
+    background: var(--sgi-color-surface);
+    border-color: var(--sgi-color-primary);
+    color: var(--sgi-color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}

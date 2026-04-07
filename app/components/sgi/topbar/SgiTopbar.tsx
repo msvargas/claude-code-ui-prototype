@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { ThemeToggle } from '~/components/sgi/theme-toggle/ThemeToggle';
 import styles from './sgi-topbar.module.scss';
 
 interface SgiTopbarProps {
@@ -28,6 +29,7 @@ export function SgiTopbar({ title, subtitle }: SgiTopbarProps) {
         {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
       </div>
       <div className={styles.right}>
+        <ThemeToggle />
         <span className={styles.syncBadge} role="status" aria-label="Estado de sincronizacion: sincronizado">
           <svg
             className={styles.syncDot}

@@ -9,6 +9,64 @@
   flex-direction: column;
   overflow: hidden;
   flex-shrink: 0;
+  transition: width var(--sgi-duration-normal) ease, min-width var(--sgi-duration-normal) ease;
+
+  /* Collapse to icon-only at narrow shell widths */
+  @container sgi-shell (max-width: 700px) {
+    width: 60px;
+    min-width: 60px;
+  }
+
+  /* Hide entirely at very narrow widths */
+  @container sgi-shell (max-width: 400px) {
+    width: 0;
+    min-width: 0;
+  }
+}
+
+/* ---- Icon-only mode: hide text elements at narrow widths ---- */
+@container sgi-shell (max-width: 700px) {
+  .logoText,
+  .userInfo,
+  .sectionLabel,
+  .navLabel,
+  .navBadge,
+  .tenantName {
+    display: none;
+  }
+
+  .logoArea {
+    padding: 12px 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .userBadge {
+    justify-content: center;
+    margin: var(--sgi-space-sm) 8px;
+    padding: var(--sgi-space-sm);
+  }
+
+  .navItem {
+    justify-content: center;
+    padding: var(--sgi-space-sm);
+    border-left-width: 0;
+    border-bottom: 3px solid transparent;
+  }
+
+  .navItemActive {
+    border-bottom-color: var(--sgi-nav-item-active-border);
+    border-left-color: transparent;
+  }
+
+  .logoutButton span {
+    display: none;
+  }
+
+  .logoutArea {
+    align-items: center;
+    padding: 10px var(--sgi-space-sm);
+  }
 }
 
 // ---- Logo area ----
