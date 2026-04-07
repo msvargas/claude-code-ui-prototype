@@ -1,0 +1,60 @@
+.selectWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.label {
+  display: block;
+  font-size: var(--sgi-text-sm);
+  font-weight: var(--sgi-font-weight-medium);
+  color: var(--sgi-color-text);
+  line-height: 1.2;
+}
+
+.selectContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select {
+  height: 44px;
+  width: 100%;
+  background: var(--sgi-input-bg);
+  border: 1.5px solid var(--sgi-input-border);
+  border-radius: var(--sgi-input-radius);
+  padding: 0 36px 0 14px;
+  font-family: var(--sgi-font-primary);
+  font-size: var(--sgi-text-sm);
+  font-weight: var(--sgi-font-weight-regular);
+  color: var(--sgi-input-text);
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    border-color var(--sgi-duration-fast) ease,
+    background var(--sgi-duration-fast) ease;
+
+  &:focus {
+    border-color: var(--sgi-input-border-focus);
+    background: var(--sgi-color-card);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.chevron {
+  position: absolute;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--sgi-color-muted);
+  pointer-events: none;
+  flex-shrink: 0;
+}

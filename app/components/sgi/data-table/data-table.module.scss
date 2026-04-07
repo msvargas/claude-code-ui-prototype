@@ -1,0 +1,90 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.th {
+  padding: 8px 14px;
+  text-align: left;
+  font-size: var(--sgi-text-xs);
+  font-weight: var(--sgi-font-weight-semibold);
+  color: var(--sgi-color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background: var(--sgi-color-surface);
+  white-space: nowrap;
+}
+
+.thSortable {
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    color: var(--sgi-color-text);
+  }
+}
+
+.thRight {
+  text-align: right;
+}
+
+.thCenter {
+  text-align: center;
+}
+
+.td {
+  padding: 9px 14px;
+  font-size: var(--sgi-text-sm);
+  color: var(--sgi-color-text);
+  border-bottom: 1px solid rgb(from var(--sgi-color-border) r g b / 50%);
+}
+
+.tdMono {
+  font-family: var(--sgi-font-mono);
+  font-weight: var(--sgi-font-weight-bold);
+}
+
+.tdMuted {
+  color: var(--sgi-color-muted);
+}
+
+.tdRight {
+  text-align: right;
+}
+
+.tdCenter {
+  text-align: center;
+}
+
+.tdBold {
+  font-weight: var(--sgi-font-weight-semibold);
+}
+
+.tdDanger {
+  color: var(--sgi-color-danger);
+  font-weight: var(--sgi-font-weight-semibold);
+}
+
+.tdSuccess {
+  color: var(--sgi-color-success);
+  font-weight: var(--sgi-font-weight-semibold);
+}
+
+.rowLowStock {
+  background: rgb(185 28 28 / 4%);
+}
+
+.rowHover {
+  &:hover td {
+    background: var(--sgi-color-surface);
+  }
+}
+
+.footer {
+  padding: 10px 14px;
+  border-top: 1px solid var(--sgi-color-border);
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--sgi-text-xs);
+  color: var(--sgi-color-muted);
+}

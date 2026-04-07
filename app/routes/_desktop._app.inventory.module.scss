@@ -1,0 +1,210 @@
+.inventory {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sgi-space-md);
+  position: relative;
+  padding-bottom: 80px;
+}
+
+/* ---- Toolbar search width ---- */
+.toolbarSearch {
+  max-width: 300px;
+  flex-shrink: 0;
+}
+
+.toolbarSelect {
+  min-width: 160px;
+  flex-shrink: 0;
+}
+
+.toolbarSpacer {
+  margin-left: auto;
+}
+
+/* ---- Sort icon wrapper ---- */
+.sortHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sortIcon {
+  flex-shrink: 0;
+}
+
+.sortIconInactive {
+  opacity: 0.4;
+}
+
+/* ---- Action buttons (edit / trash) ---- */
+.actionButtons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--sgi-radius-sm);
+  border: 1px solid var(--sgi-color-border);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background var(--sgi-duration-fast) ease,
+    border-color var(--sgi-duration-fast) ease;
+  flex-shrink: 0;
+
+  /* 44px touch target via padding trick */
+  padding: 9px;
+  box-sizing: content-box;
+  line-height: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.actionBtnEdit {
+  color: var(--sgi-color-muted);
+
+  &:hover {
+    border-color: var(--sgi-color-primary);
+    color: var(--sgi-color-primary);
+    background: var(--sgi-color-info-bg);
+  }
+}
+
+.actionBtnDelete {
+  color: rgb(from var(--sgi-color-danger) r g b / 60%);
+
+  &:hover {
+    border-color: var(--sgi-color-danger);
+    color: var(--sgi-color-danger);
+    background: var(--sgi-color-danger-bg);
+  }
+}
+
+/* ---- Vencimiento danger ---- */
+.vencimientoDanger {
+  color: var(--sgi-color-danger);
+  font-weight: var(--sgi-font-weight-semibold);
+}
+
+/* ---- Margen ---- */
+.margenNormal {
+  font-family: var(--sgi-font-mono);
+  font-weight: var(--sgi-font-weight-bold);
+  color: var(--sgi-color-success);
+}
+
+.margenLow {
+  font-family: var(--sgi-font-mono);
+  font-weight: var(--sgi-font-weight-bold);
+  color: var(--sgi-color-warning);
+}
+
+/* ---- Lab label ---- */
+.labLabel {
+  font-size: 11px;
+  color: var(--sgi-color-muted);
+}
+
+/* ---- Footer mono ---- */
+.footerMono {
+  font-family: var(--sgi-font-mono);
+  font-weight: var(--sgi-font-weight-bold);
+  color: var(--sgi-color-text);
+}
+
+/* ---- Product modal form ---- */
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.formFullWidth {
+  grid-column: 1 / -1;
+}
+
+/* ---- Price input with leading $ ---- */
+.priceInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pricePrefix {
+  position: absolute;
+  left: 14px;
+  font-size: var(--sgi-text-sm);
+  color: var(--sgi-color-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---- Barcode input with leading icon ---- */
+.barcodeInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.barcodeIcon {
+  position: absolute;
+  left: 12px;
+  color: var(--sgi-color-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---- Margin display row ---- */
+.marginDisplay {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--sgi-color-surface);
+  border-radius: var(--sgi-radius-md);
+  border: 1px solid var(--sgi-color-border);
+}
+
+.marginLabel {
+  font-size: var(--sgi-text-sm);
+  color: var(--sgi-color-muted);
+}
+
+.marginValue {
+  font-family: var(--sgi-font-mono);
+  font-weight: var(--sgi-font-weight-bold);
+  color: var(--sgi-color-success);
+  font-size: var(--sgi-text-base);
+}
+
+/* ---- Date input with calendar icon ---- */
+.dateInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.dateIcon {
+  position: absolute;
+  right: 12px;
+  color: var(--sgi-color-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
