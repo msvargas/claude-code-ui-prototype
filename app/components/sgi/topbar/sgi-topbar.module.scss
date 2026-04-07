@@ -1,0 +1,73 @@
+.topbar {
+  height: var(--sgi-topbar-height);
+  min-height: var(--sgi-topbar-height);
+  background: var(--sgi-color-card);
+  border-bottom: 1px solid var(--sgi-color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sgi-space-xl);
+  flex-shrink: 0;
+}
+
+// ---- Left: title + subtitle ----
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: var(--sgi-font-weight-bold);
+  color: var(--sgi-color-text);
+  line-height: 1.2;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subtitle {
+  font-size: var(--sgi-text-xs);
+  color: var(--sgi-color-muted);
+  line-height: 1.2;
+  margin: 0;
+}
+
+// ---- Right: sync badge + date ----
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--sgi-space-md);
+  flex-shrink: 0;
+}
+
+.syncBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--sgi-color-success-bg);
+  color: var(--sgi-color-success);
+  border-radius: var(--sgi-radius-full);
+  font-size: 11px;
+  font-weight: var(--sgi-font-weight-semibold);
+  padding: 3px 10px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.syncDot {
+  flex-shrink: 0;
+  color: var(--sgi-color-success);
+}
+
+.dateText {
+  font-size: var(--sgi-text-xs);
+  color: var(--sgi-color-muted);
+  white-space: nowrap;
+}

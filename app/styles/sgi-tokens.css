@@ -32,7 +32,7 @@
   --sgi-primitive-purple-500: #4845A8;
   --sgi-primitive-purple-300: #B0AEE0;
   --sgi-primitive-purple-50: #F4F4FA;
-  --sgi-primitive-white: #FFFFFF;
+  --sgi-primitive-white: #FFF;
   --sgi-primitive-gray-200: #DDDDF0;
   --sgi-primitive-gray-500: #6B6B90;
   --sgi-primitive-gray-800: #E8E7F8;
@@ -57,13 +57,13 @@
   --sgi-color-success-bg: #DCFCE7;
   --sgi-color-warning-bg: #FEF3C7;
   --sgi-color-danger-bg: #FEE2E2;
-  --sgi-color-info-bg: rgba(72, 69, 168, 0.12);
+  --sgi-color-info-bg: rgb(72 69 168 / 12%);
 
   /* ---- Component tokens: Button ---- */
   --sgi-button-primary-bg: var(--sgi-color-primary);
   --sgi-button-primary-bg-hover: var(--sgi-primitive-purple-900);
   --sgi-button-primary-text: var(--sgi-primitive-white);
-  --sgi-button-primary-shadow: 0 2px 8px rgba(72, 69, 168, 0.25);
+  --sgi-button-primary-shadow: 0 2px 8px rgb(72 69 168 / 25%);
   --sgi-button-primary-radius: 8px;
 
   /* ---- Component tokens: Input ---- */
@@ -77,9 +77,9 @@
   /* ---- Component tokens: Nav ---- */
   --sgi-nav-bg: var(--sgi-primitive-purple-900);
   --sgi-nav-text: var(--sgi-primitive-gray-800);
-  --sgi-nav-item-active-bg: rgba(72, 69, 168, 0.2);
+  --sgi-nav-item-active-bg: rgb(72 69 168 / 20%);
   --sgi-nav-item-active-border: var(--sgi-color-primary);
-  --sgi-nav-item-hover-bg: rgba(255, 255, 255, 0.05);
+  --sgi-nav-item-hover-bg: rgb(255 255 255 / 5%);
 
   /* ---- Spacing ---- */
   --sgi-space-xs: 4px;

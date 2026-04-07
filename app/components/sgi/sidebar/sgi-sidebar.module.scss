@@ -1,0 +1,237 @@
+@use '../../../styles/mixins' as m;
+
+.sidebar {
+  width: var(--sgi-sidebar-width);
+  min-width: var(--sgi-sidebar-width);
+  background: var(--sgi-nav-bg);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+// ---- Logo area ----
+
+.logoArea {
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+}
+
+.logoRow {
+  display: flex;
+  align-items: center;
+  gap: var(--sgi-space-sm);
+}
+
+.logoMark {
+  width: 28px;
+  height: 28px;
+  background: var(--sgi-color-primary);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sgi-primitive-white);
+  font-size: 12px;
+  font-weight: var(--sgi-font-weight-bold);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.logoName {
+  font-size: 12px;
+  font-weight: var(--sgi-font-weight-bold);
+  color: var(--sgi-primitive-white);
+  line-height: 1.2;
+}
+
+.logoTag {
+  font-size: 9px;
+  color: var(--sgi-color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+// ---- User badge ----
+
+.userBadge {
+  margin: var(--sgi-space-sm) 12px var(--sgi-space-md);
+  padding: var(--sgi-space-sm) 10px;
+  background: rgb(255 255 255 / 5%);
+  border-radius: var(--sgi-radius-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--sgi-space-sm);
+}
+
+.userAvatar {
+  width: 26px;
+  height: 26px;
+  background: var(--sgi-color-primary);
+  border-radius: var(--sgi-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sgi-primitive-white);
+  font-size: 10px;
+  font-weight: var(--sgi-font-weight-bold);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.userName {
+  font-size: 11px;
+  font-weight: var(--sgi-font-weight-semibold);
+  color: var(--sgi-primitive-white);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userRole {
+  font-size: 9px;
+  color: var(--sgi-color-muted);
+  line-height: 1.2;
+}
+
+// ---- Nav sections ----
+
+.navSections {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sgi-space-xs) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sgi-space-sm);
+}
+
+.navSection {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sectionLabel {
+  font-size: 9px;
+  font-weight: var(--sgi-font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: rgb(255 255 255 / 25%);
+  padding: 0 16px;
+  margin-bottom: 2px;
+  margin-top: var(--sgi-space-xs);
+  display: block;
+}
+
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--sgi-space-sm);
+  padding: var(--sgi-space-sm) var(--sgi-space-lg);
+  font-size: var(--sgi-text-sm);
+  font-weight: var(--sgi-font-weight-regular);
+  color: rgb(255 255 255 / 45%);
+  border-left: 3px solid transparent;
+  text-decoration: none;
+  transition:
+    background var(--sgi-duration-fast) ease,
+    color var(--sgi-duration-fast) ease;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--sgi-nav-item-hover-bg);
+    color: var(--sgi-primitive-white);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.navItemActive {
+  background: var(--sgi-nav-item-active-bg);
+  border-left-color: var(--sgi-nav-item-active-border);
+  color: var(--sgi-primitive-white);
+  font-weight: var(--sgi-font-weight-semibold);
+}
+
+.navIcon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.navLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.navBadge {
+  flex-shrink: 0;
+  background: var(--sgi-color-danger);
+  color: var(--sgi-primitive-white);
+  font-size: 10px;
+  font-weight: var(--sgi-font-weight-bold);
+  border-radius: var(--sgi-radius-full);
+  padding: 1px 6px;
+  line-height: 1.4;
+  min-width: 18px;
+  text-align: center;
+}
+
+// ---- Logout ----
+
+.logoutArea {
+  margin-top: auto;
+  padding: 10px var(--sgi-space-lg);
+  border-top: 1px solid rgb(255 255 255 / 8%);
+}
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  gap: var(--sgi-space-sm);
+  color: rgb(255 255 255 / 50%);
+  font-size: 12px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--sgi-font-primary);
+  transition: color var(--sgi-duration-fast) ease;
+
+  &:hover {
+    color: rgb(255 255 255 / 85%);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sgi-color-primary);
+    outline-offset: 2px;
+  }
+}
