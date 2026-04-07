@@ -1,6 +1,6 @@
-# UI Prototype — Interactive Layout
+# LaCaja AI — Interactive Prototype
 
-Interactive prototyping environment with macOS-native aesthetics. Use this template to prototype UI components and full app layouts inside a simulated desktop experience.
+Interactive prototyping environment with macOS-native aesthetics. The SGI Farma Anita prototype renders inside a simulated macOS desktop window with its own sidebar, topbar, and navigation.
 
 ## Quick Start
 
@@ -54,21 +54,70 @@ If a component violates the [Rules of React](https://react.dev/reference/rules),
 
 | Layout | Route | Purpose |
 |--------|-------|---------|
-| **macOS Desktop** | `/` | Menu bar + resizable window + swatch bar. Prototypes render inside the window via `<Outlet/>` |
-| **Control Panel** | `/ui-ux` | Fullscreen sidebar + content area. Components/prototypes listed in sidebar |
+| **macOS Desktop** | `/` | Menu bar + resizable window. The SGI Farma Anita prototype renders inside the window with its own sidebar + topbar |
+| **Control Panel** | `/ui-ux` | Fullscreen sidebar + content area. Individual SGI components listed in sidebar for isolated development |
 
-**Navigation:** Apple icon in menu bar → `/ui-ux`. "Windowed App Simulator" in sidebar → `/`.
+**Navigation:** Apple icon in menu bar → `/ui-ux`. "Windowed App Simulator" in control panel sidebar → `/`.
+
+## SGI Routes (inside macOS Desktop)
+
+| Route | Screen | Status |
+|-------|--------|--------|
+| `/` | Login — role selector (Administrador/Auxiliar) | Full |
+| `/dashboard` | Dashboard — KPIs, charts (Recharts), tables, FAB | Full |
+| `/inventory` | Inventory — sortable table, search, filters, product modal | Full |
+| `/billing` | Billing — invoice panel, stock validation, success flow | Full |
+| `/clients` | Clientes | Placeholder |
+| `/quotes` | Cotizaciones | Placeholder |
+| `/expenses` | Gastos y Caja | Placeholder |
+| `/services` | Servicios Clinicos | Placeholder |
+| `/movements` | Movimientos | Placeholder |
+| `/reports` | Reportes | Placeholder |
+| `/migration` | Migracion Excel | Placeholder |
+
+## How to Add a New SGI Route
+
+1. Create `app/routes/_desktop._app.my-module.tsx`
+2. Export `handle` with title: `export const handle = { title: 'My Module' };`
+3. Use `EmptyState` for placeholder or build the full screen
+4. Add the nav item to `SgiSidebar.tsx` with a Lucide icon and path
+5. The route automatically renders inside the SGI App Shell (sidebar + topbar) inside the MacWindow
+
+## SGI Design Tokens
+
+All SGI components use tokens scoped under `[data-sgi]` in `app/styles/sgi-tokens.css`. Never use raw hex — always `var(--sgi-*)`. The tokens support light/dark mode via `data-sgi-theme` attribute. Toggle with the Sun/Moon icon in the topbar.
+
+## Dark Mode
+
+The SGI supports light and dark themes. Toggle via the icon in the topbar (persists to localStorage key `sgi-theme`). Dark tokens override surface, card, border, and text colors. Status colors (success, warning, danger) remain the same in both modes.
 
 @docs/routing.md
 
 ## Conventions
 
 - SCSS Modules (`.module.scss`) co-located with components and routes
-- Use CSS custom properties from `tokens.css` — never hardcode colors, spacing, or sizes
+- SGI components use `var(--sgi-*)` tokens from `sgi-tokens.css` — never hardcode hex colors
+- Shell components (MacWindow, MacMenuBar) use `var(--color-*)` tokens from `tokens.css`
 - Icons from `react-icons/lu` (Lucide set) — no emoji icons in UI
 - Semantic HTML with aria labels
 - Respect `prefers-reduced-motion`
 - File routes use folder organization for complex routes, flat files for simple leaf routes
+
+---
+
+## Design Reference — LaCaja AI
+
+This prototype targets the **LaCaja AI** design system. All UI work must follow these specs:
+
+@DESIGN.md
+
+Key constraints to internalize before building any component:
+- **Palette:** Brand purple `#4845A8` (constant in both modes), lavender-white background `#F4F4FA`, deep sidebar `#1C1A3E`
+- **Typography:** IBM Plex Sans (UI) + IBM Plex Mono (prices, codes, IDs) — no other fonts
+- **Minimum body font:** 16px — non-negotiable for 50+ year old users on budget Android
+- **Icons:** Lucide (`react-icons/lu`) only — no emojis, ever
+- **Depth:** Borders + surface color, never dramatic drop shadows on cards
+- **Status colors:** Success `#15803D`, Warning `#B45309`, Danger `#B91C1C`
 
 ---
 
